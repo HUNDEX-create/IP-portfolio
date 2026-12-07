@@ -1,290 +1,237 @@
 
 /* =========================================================
-   HUNDAOL BEGNA TELBASO — PERSONAL PORTFOLIO
-   CHAPTER 3: CSS STYLING — LABS 15–20
+   INTERNET PROGRAMMING I
+   PERSONAL PORTFOLIO WEBSITE
+   CHAPTER 3 — PART I & PART II
+   Labs 15–27
    ========================================================= */
 
 
 /* =========================================================
-   LAB 15 — EXTERNAL CSS, RESET AND CASCADE
+   LAB 25 — CSS VARIABLES
+   ========================================================= */
+
+:root {
+    --primary: #1f5fa8;
+    --primary-dark: #0b2d55;
+    --accent: hsl(37, 91%, 55%);
+
+    --text: #22313f;
+    --muted: #5a6b7d;
+
+    --bg: #f4f6f9;
+    --surface: white;
+    --border: #d5dde8;
+
+    --overlay: rgba(255, 255, 255, 0.88);
+    --glow: #fff3dc;
+
+    --space: 1rem;
+    --radius: 0.5rem;
+}
+
+
+/* =========================================================
+   GENERAL PAGE STYLING
    ========================================================= */
 
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
-}
-
-:root {
-    --primary-color: #173b67;
-    --secondary-color: #2878b5;
-    --accent-color: #f0a500;
-    --background-color: #f4f7fb;
-    --surface-color: #ffffff;
-    --text-color: #263238;
-    --muted-color: #64748b;
-    --border-color: #dce4ed;
-    --dark-color: #10243a;
-
-    --small-radius: 6px;
-    --medium-radius: 12px;
-    --large-radius: 18px;
-
-    --small-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-    --large-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
-
-    --transition: all 0.3s ease;
 }
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 20px;
+    scroll-padding-top: 5rem;
 }
 
 body {
-    background-color: var(--background-color);
-    color: var(--text-color);
-    font-family: "Poppins", Arial, sans-serif;
-    font-size: 1rem;
+    margin: 0;
+    padding: 0;
+
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 16px;
     line-height: 1.7;
+
+    color: var(--text);
+    background-color: var(--bg);
 }
 
-
-/* =========================================================
-   LAB 16 — COLORS, UNITS AND TYPOGRAPHY
-   ========================================================= */
-
-/* HEX, RGB, RGBA and HSL color examples */
-
-.color-examples {
-    color: #173b67;
-    border-color: rgb(40, 120, 181);
-    background-color: rgba(255, 255, 255, 0.9);
+a {
+    color: var(--primary);
+    text-decoration: none;
 }
 
-.accent-text {
-    color: hsl(41, 100%, 47%);
+a:hover {
+    text-decoration: underline;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
 }
 
 h1,
 h2,
 h3,
 h4 {
-    color: var(--primary-color);
-    font-weight: 700;
     line-height: 1.3;
-    margin-bottom: 1rem;
 }
 
 h1 {
     font-size: 2.5rem;
+    color: var(--primary-dark);
 }
 
 h2 {
+    color: var(--primary);
     font-size: 1.8rem;
-}
-
-h3 {
-    font-size: 1.25rem;
-}
-
-h4 {
-    font-size: 1.05rem;
-}
-
-p {
     margin-bottom: 1rem;
 }
 
-strong {
-    color: var(--primary-color);
+h3 {
+    color: var(--primary-dark);
 }
 
-small {
-    color: var(--muted-color);
+p {
+    margin: 0 0 1rem;
 }
 
-a {
-    color: var(--secondary-color);
-    text-decoration: none;
-    transition: var(--transition);
+section,
+aside {
+    margin: 1.5rem auto;
+    padding: 2rem;
+    max-width: 1200px;
+    border-radius: var(--radius);
 }
 
-a:hover {
-    color: var(--accent-color);
+section {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
 }
 
-a:focus-visible {
-    outline: 3px solid var(--accent-color);
-    outline-offset: 4px;
+aside {
+    background: radial-gradient(
+        circle at top left,
+        var(--glow),
+        var(--surface) 70%
+    );
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space);
 }
 
 
 /* =========================================================
-   LAB 17 — SELECTORS, CLASSES, IDs AND SPECIFICITY
+   HEADER — LAB 23: FLEXBOX
    ========================================================= */
 
-#top {
-    text-align: center;
-}
+header {
+    background: linear-gradient(
+        135deg,
+        var(--primary-dark),
+        var(--primary)
+    );
 
-.container {
-    width: min(1100px, 92%);
-    margin: 0 auto;
+    color: white;
+    padding: 2rem;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+
+    gap: 2rem;
+
+    text-align: center;
 }
 
 header h1 {
-    letter-spacing: 0.5px;
-}
-
-.main-navigation > a {
-    display: inline-block;
-}
-
-h2 + p {
-    margin-top: 0.25rem;
-}
-
-h1,
-h2,
-h3 {
-    font-family: "Poppins", Arial, sans-serif;
-}
-
-
-/* =========================================================
-   HERO HEADER
-   ========================================================= */
-
-.hero {
     color: white;
-    text-align: center;
-    padding: 2rem 1.5rem 3.5rem;
-
-    background-color: var(--primary-color);
-
-    background-image:
-        linear-gradient(
-            135deg,
-            rgba(16, 36, 58, 0.94),
-            rgba(40, 120, 181, 0.88)
-        ),
-        url("../images/pattern.png");
-
-    background-position: center;
-    background-repeat: repeat;
-    background-size: auto, 220px;
 }
 
-.hero h1 {
-    color: white;
-    font-size: clamp(2rem, 5vw, 3rem);
-    margin: 1rem 0;
-}
-
-.hero p {
-    color: rgba(255, 255, 255, 0.92);
-}
-
-.hero-description {
-    max-width: 750px;
-    margin: 0 auto 1.5rem;
-}
-
-.tagline {
-    color: var(--accent-color);
-    font-size: 1.15rem;
-    font-weight: 600;
-}
-
-
-/* =========================================================
-   NEW TWO-SIDED TOP NAVIGATION
-   HIRE ME LEFT — NAVIGATION RIGHT
-   ========================================================= */
-
-.top-navigation {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1.5rem;
-    width: 100%;
-    margin-bottom: 2.5rem;
-}
-
-.top-left {
-    flex-shrink: 0;
-}
-
-.top-left .btn {
-    margin: 0;
-    white-space: nowrap;
-}
-
-.top-navigation .main-navigation {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 0;
-}
-
-.top-navigation .main-navigation a {
-    padding: 0.5rem 0.75rem;
-    font-size: 0.82rem;
-}
-
-
-/* =========================================================
-   PROFILE IMAGE AND FIGURE
-   ========================================================= */
-
-.profile-figure {
-    margin: 1.5rem auto;
-}
-
-.profile-image {
-    width: 190px;
-    height: 190px;
+header img {
+    width: 200px;
+    height: 200px;
     object-fit: cover;
     border-radius: 50%;
     border: 5px solid white;
-    box-shadow: var(--large-shadow);
+    margin: 0;
+}
+
+#logo {
+    width: 120px;
+    height: 120px;
+    margin: 0;
+}
+
+.hero-text,
+.hero-text h1,
+.hero-text .tagline {
+    text-align: left;
+}
+
+.hero-text h1 {
+    margin: 0 0 0.5rem;
+}
+
+.tagline {
+    color: #e4e9f0;
+    font-size: 1.1rem;
 }
 
 
 /* =========================================================
-   NAVIGATION LINKS
+   NAVIGATION — LAB 22: STICKY POSITIONING
+   LAB 23: FLEXBOX
    ========================================================= */
 
-.main-navigation {
+body > nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background-color: var(--primary-dark);
+    text-align: center;
+    padding: 0.5rem;
+
     display: flex;
+    flex-flow: row wrap;
     justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-    margin-top: 1.5rem;
+    gap: 0.25rem;
 }
 
-.main-navigation a {
+nav a:link,
+nav a:visited {
     display: inline-block;
+
     color: white;
-    background-color: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    padding: 0.65rem 1rem;
-    border-radius: var(--small-radius);
-    font-size: 0.9rem;
+    padding: 0.5rem 0.8rem;
+
     font-weight: 600;
-    transition: var(--transition);
+    border-radius: var(--radius);
+
+    transition: background-color 0.3s ease;
 }
 
-.main-navigation a:hover,
-.main-navigation a:focus-visible {
-    color: var(--dark-color);
-    background-color: var(--accent-color);
-    border-color: var(--accent-color);
-    transform: translateY(-2px);
+nav a:hover {
+    background-color: var(--primary);
+    color: white;
+
+    position: relative;
+    top: -3px;
+
+    text-decoration: none;
+}
+
+nav a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 
@@ -294,689 +241,850 @@ h3 {
 
 .btn {
     display: inline-block;
+
+    padding: 0.7rem 1.4rem;
+
+    background-color: var(--accent);
+    color: #22313f;
+
     border: none;
-    border-radius: var(--small-radius);
-    padding: 0.75rem 1.4rem;
-    margin: 0.4rem;
+    border-radius: var(--radius);
 
-    background-image: linear-gradient(
-        135deg,
-        var(--accent-color),
-        #ffbf3f
-    );
-
-    color: var(--dark-color);
     font-family: inherit;
-    font-size: 0.95rem;
-    font-weight: 700;
+    font-size: 1rem;
+    font-weight: 600;
+
     cursor: pointer;
-    transition: var(--transition);
+    text-decoration: none;
+
+    transition: background-color 0.3s ease;
 }
 
 .btn:hover {
+    background-color: #e99b13;
+    text-decoration: none;
+}
+
+.btn-secondary {
+    background-color: var(--primary);
     color: white;
-
-    background-image: linear-gradient(
-        135deg,
-        var(--secondary-color),
-        var(--primary-color)
-    );
-
-    transform: translateY(-3px);
-    box-shadow: var(--small-shadow);
 }
 
-.btn:focus-visible {
-    outline: 3px solid var(--accent-color);
-    outline-offset: 3px;
-}
-
-.secondary-btn {
-    background: #e2e8f0;
-    color: var(--dark-color);
-}
-
-.secondary-btn:hover {
-    background: #cbd5e1;
-    color: var(--dark-color);
+.btn-secondary:hover {
+    background-color: var(--primary-dark);
 }
 
 
 /* =========================================================
-   MAIN CONTENT AND SECTIONS
+   DIALOG
    ========================================================= */
 
-main {
-    padding: 2rem 0;
-}
+dialog {
+    max-width: 450px;
+    width: 90%;
 
-main.container {
-    max-width: 1100px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.content-section {
-    background-color: var(--surface-color);
-    margin: 1.8rem auto;
     padding: 2rem;
-    border: 1px solid var(--border-color);
-    border-radius: var(--medium-radius);
-    box-shadow: var(--small-shadow);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    color: var(--text);
+    background-color: var(--surface);
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
-.content-section h2 {
-    padding-bottom: 0.6rem;
-    border-bottom: 3px solid var(--accent-color);
-}
-
-.content-section h3 {
-    margin-top: 1.2rem;
-}
-
-.content-section ul,
-.content-section ol {
-    padding-left: 1.8rem;
-    margin-bottom: 1rem;
-}
-
-.content-section li {
-    margin-bottom: 0.45rem;
-}
-
-.content-section h2 + p::first-line {
-    font-weight: 600;
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
 }
 
 
 /* =========================================================
-   ABOUT AND INSPIRATION
+   ABOUT ME
    ========================================================= */
 
-#about,
-#inspiration {
-    background-color: var(--surface-color);
+#about {
+    overflow: auto;
 }
 
-#inspiration {
-    border-left: 5px solid var(--accent-color);
-}
-
-#about p,
-#inspiration p {
-    text-align: justify;
-}
-
-blockquote {
-    margin: 1.5rem 0;
-    padding: 1rem 1.5rem;
-    border-left: 4px solid var(--secondary-color);
-    background-color: #edf3f9;
-    border-radius: var(--small-radius);
-    font-style: italic;
-}
-
-
-/* =========================================================
-   FEATURED VIDEO AND MEDIA
-   ========================================================= */
-
-.video-container {
-    width: 100%;
-    max-width: 800px;
-    margin: 1.5rem auto;
-    text-align: center;
-}
-
-.video-container iframe,
-.video-container video {
-    display: block;
-    width: 100%;
+#about audio {
     max-width: 100%;
-    aspect-ratio: 16 / 9;
-    height: auto;
-    border: none;
-    border-radius: var(--medium-radius);
-    box-shadow: var(--large-shadow);
-}
-
-video {
-    background-color: #000000;
-}
-
-audio {
-    display: block;
-    width: 100%;
-    max-width: 500px;
-    margin: 1rem auto;
-}
-
-
-/* =========================================================
-   SKILLS SECTION
-   ========================================================= */
-
-.skills-list {
-    padding-left: 1.5rem;
-}
-
-.skills-list li {
-    margin-bottom: 0.5rem;
-}
-
-.skill-item {
-    margin: 1.2rem 0;
-}
-
-.skill-item label {
-    display: block;
-    font-weight: 600;
-    margin-bottom: 0.35rem;
-}
-
-meter,
-progress {
-    width: 100%;
-    height: 1.2rem;
-    accent-color: var(--secondary-color);
-}
-
-.chart-container {
-    width: 100%;
-    overflow-x: auto;
-    margin: 1.5rem 0;
-}
-
-#skillsChart {
-    display: block;
-    max-width: 100%;
-    height: auto;
 }
 
 
 /* =========================================================
    PROJECT CARDS
+   LAB 21: FLOAT AND OVERFLOW
+   LAB 22: POSITION AND Z-INDEX
+   LAB 24: GRID
+   LAB 27: TRANSITIONS
    ========================================================= */
 
 .card {
-    background-color: var(--surface-color);
+    position: relative;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
     padding: 1.5rem;
-    margin: 1.5rem 0;
-    border: 1px solid var(--border-color);
-    border-radius: var(--medium-radius);
-    box-shadow: var(--small-shadow);
-    transition: var(--transition);
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--large-shadow);
-}
-
-.project-figure {
     margin: 1rem 0;
-    text-align: center;
+
+    overflow: auto;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
-.project-image {
-    display: block;
-    width: 100%;
-    max-width: 550px;
+.card h3,
+.card details {
+    clear: both;
+}
+
+.card > p {
+    color: var(--muted);
+}
+
+.card img {
+    max-width: 100%;
     height: auto;
-    margin: 0 auto;
-    border-radius: var(--medium-radius);
-    box-shadow: var(--small-shadow);
+    border-radius: var(--radius);
+
+    transition: opacity 0.3s ease;
 }
 
-.project-list {
-    padding-left: 1.5rem;
+.card img:hover {
+    opacity: 0.85;
 }
 
-.project-details {
-    margin: 1rem 0;
-    padding: 1rem;
-    background-color: #f1f5f9;
-    border-radius: var(--small-radius);
+/* Lab 21: Float screenshots */
+
+.screenshot {
+    float: left;
+    width: 45%;
+    margin: 0 1.5rem 1rem 0;
 }
 
-.project-details summary {
-    color: var(--primary-color);
-    font-weight: 700;
-    cursor: pointer;
+/* Lab 22: New project badge */
+
+.badge {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+
+    background-color: var(--accent);
+    color: #22313f;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    padding: 0.2rem 0.6rem;
+    border-radius: 1rem;
+
+    animation: pulse 1.5s ease-in-out infinite;
 }
 
-.project-details summary:hover {
-    color: var(--secondary-color);
+/* Lab 24: Project grid */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
 }
 
-.project-details[open] {
-    border-left: 4px solid var(--accent-color);
+.project-grid .card {
+    margin: 0;
 }
 
 
 /* =========================================================
-   EDUCATION AND TABLES
+   LAB 21 — CODE BOX AND OVERFLOW
    ========================================================= */
 
-.table-container {
+pre {
+    background-color: #22313f;
+    color: #e4e9f0;
+
+    padding: 1rem;
+    border-radius: var(--radius);
+
+    overflow: auto;
+
+    max-width: 100%;
+    white-space: pre;
+
+    font-family: Consolas, monospace;
+    font-size: 0.9rem;
+}
+
+code {
+    font-family: Consolas, monospace;
+}
+
+
+/* =========================================================
+   SKILLS — LAB 23 FLEXBOX AND LAB 24 GRID
+   ========================================================= */
+
+.skills-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    column-gap: 2rem;
+    row-gap: 1rem;
+}
+
+.skills-grid > div {
+    min-width: 0;
+}
+
+.skills-grid ul,
+.skills-grid ol {
+    padding-left: 1.5rem;
+}
+
+.skills-grid li {
+    margin-bottom: 0.5rem;
+}
+
+/* Skill bars */
+
+.skill-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.skill-row label {
+    flex: 1;
+}
+
+.skill-row meter {
+    flex: 2;
+    max-width: 100%;
+}
+
+meter {
     width: 100%;
-    overflow-x: auto;
-    margin: 1.5rem 0;
+    height: 1.2rem;
 }
 
-.academic-table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: white;
+/* Skill chart */
+
+#skillsChart {
+    max-width: 100%;
 }
 
-.academic-table th,
-.academic-table td {
-    border: 1px solid var(--border-color);
-    padding: 0.85rem;
-    text-align: left;
+
+/* =========================================================
+   LAB 25 — TOOLS DESCRIPTION LIST AS GRID
+   ========================================================= */
+
+dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 1rem;
+    row-gap: 0.5rem;
 }
 
-.academic-table th {
-    color: white;
-    background-color: var(--primary-color);
+dt {
+    font-weight: 600;
+    color: var(--primary-dark);
 }
 
-.academic-table tbody tr:nth-child(even) {
-    background-color: #edf3f9;
-}
-
-.academic-table tbody tr:nth-child(odd) {
-    background-color: white;
-}
-
-.academic-table tbody tr:hover {
-    background-color: #dceaf7;
+dd {
+    margin-left: 0;
 }
 
 
 /* =========================================================
    CONTACT SECTION
+   LAB 23: FLEXBOX
    ========================================================= */
 
-.contact-section {
-    background-color: #eaf2fa;
-
-    background-image:
+#contact {
+    background:
         linear-gradient(
-            rgba(255, 255, 255, 0.91),
-            rgba(255, 255, 255, 0.94)
+            var(--overlay),
+            var(--overlay)
         ),
-        url("../images/contact-bg.jpg");
+        url('../images/contact-bg.jpg');
 
-    background-position: center;
     background-size: cover;
+    background-position: center;
     background-repeat: no-repeat;
 }
 
-.contact-information {
-    margin: 1rem 0;
-    padding: 1rem;
-    background-color: rgba(255, 255, 255, 0.85);
-    border-radius: var(--small-radius);
-    font-style: normal;
+/* Contact links as chips */
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
 }
 
-.contact-information a {
-    font-weight: 600;
+.contact-links p {
+    margin: 0;
+
+    padding: 0.4rem 0.8rem;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
 }
 
 
 /* =========================================================
-   CONTACT FORM
+   FORMS
    ========================================================= */
 
-.contact-form {
-    max-width: 750px;
+form {
+    max-width: 700px;
     margin: 1.5rem auto;
+}
+
+fieldset {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
     padding: 1.5rem;
-    background-color: white;
-    border: 1px solid var(--border-color);
-    border-radius: var(--medium-radius);
-    box-shadow: var(--small-shadow);
+    margin-bottom: 1.5rem;
 }
 
-.contact-form fieldset {
-    border: 1px solid var(--border-color);
-    border-radius: var(--small-radius);
-    padding: 1.2rem;
-    margin-bottom: 1.2rem;
-}
-
-.contact-form legend {
-    color: var(--primary-color);
-    font-weight: 700;
+legend {
+    color: var(--primary);
+    font-weight: 600;
     padding: 0 0.5rem;
 }
 
-.contact-form label {
-    display: block;
-    font-weight: 600;
-    margin: 0.8rem 0 0.3rem;
+label {
+    display: inline-block;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
 }
 
-/* Attribute selectors */
-.contact-form input[type="text"],
-.contact-form input[type="email"],
-.contact-form input[type="tel"],
-.contact-form input[type="date"],
-.contact-form input[type="number"],
-.contact-form select,
-.contact-form textarea {
-    display: block;
+input,
+select,
+textarea {
     width: 100%;
-    padding: 0.8rem;
-    border: 1px solid #cbd5e1;
-    border-radius: var(--small-radius);
-    background-color: white;
-    color: var(--text-color);
+
+    padding: 0.7rem;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
     font-family: inherit;
     font-size: 1rem;
-    transition: var(--transition);
+
+    background-color: var(--surface);
+    color: var(--text);
+
+    margin-bottom: 1rem;
 }
 
-/* Focus pseudo-class */
-.contact-form input:focus,
-.contact-form select:focus,
-.contact-form textarea:focus {
-    outline: none;
-    border-color: var(--secondary-color);
-    box-shadow: 0 0 0 3px rgba(40, 120, 181, 0.15);
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
 }
 
-/* Required input selector */
-.contact-form input[required],
-.contact-form textarea[required] {
-    border-left: 3px solid var(--secondary-color);
+textarea {
+    min-height: 120px;
+    resize: vertical;
 }
 
-/* Radio buttons and checkboxes */
-.contact-form input[type="radio"],
-.contact-form input[type="checkbox"] {
-    width: auto;
-    margin-right: 0.5rem;
-    accent-color: var(--secondary-color);
+
+/* =========================================================
+   TABLES
+   ========================================================= */
+
+.table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
 }
 
-.consent-option {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background-color: var(--surface);
+    margin: 1.5rem 0;
+}
+
+th,
+td {
+    border: 1px solid var(--border);
+
+    padding: 0.8rem;
+    text-align: left;
+}
+
+th {
+    background-color: var(--primary);
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: var(--bg);
+}
+
+
+/* =========================================================
+   EDUCATION AND OTHER CONTENT
+   ========================================================= */
+
+#education article {
+    padding: 1rem;
+    margin-bottom: 1rem;
+
+    border-left: 4px solid var(--primary);
+    background-color: var(--bg);
+}
+
+mark {
+    background-color: var(--accent);
+    padding: 0.1rem 0.3rem;
+    border-radius: 0.2rem;
+}
+
+details {
     margin: 1rem 0;
+    padding: 0.8rem;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
 }
 
-.consent-option label {
-    display: inline;
-    margin: 0;
+summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--primary);
 }
 
-.form-buttons {
+
+/* =========================================================
+   FOOTER — LAB 23: FLEXBOX
+   ========================================================= */
+
+footer {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1rem;
-}
 
-.contact-form input[type="file"] {
-    display: block;
-    max-width: 100%;
-    margin: 0.7rem 0;
-}
+    justify-content: space-between;
+    align-items: center;
 
-.contact-form input::placeholder,
-.contact-form textarea::placeholder {
-    color: #94a3b8;
-    opacity: 1;
-}
+    gap: 1rem;
 
+    padding: 1.5rem 2rem;
 
-/* =========================================================
-   DIALOG BOX
-   ========================================================= */
-
-.dialog-box {
-    width: min(450px, 90%);
-    margin: auto;
-    padding: 2rem;
-    border: none;
-    border-radius: var(--medium-radius);
-    box-shadow: var(--large-shadow);
-    text-align: center;
-}
-
-.dialog-box::backdrop {
-    background-color: rgba(0, 0, 0, 0.65);
-}
-
-
-/* =========================================================
-   PORTFOLIO BANNER AND IMAGE MAP
-   ========================================================= */
-
-.portfolio-banner {
-    display: block;
-    width: 100%;
-    max-width: 900px;
-    height: auto;
-    margin: 1.5rem auto;
-    border-radius: var(--medium-radius);
-}
-
-
-/* =========================================================
-   FOOTER
-   ========================================================= */
-
-.site-footer {
-    background-color: var(--dark-color);
-
-    background-image: linear-gradient(
-        135deg,
-        #10243a,
-        #173b67
-    );
-
+    background-color: #22313f;
     color: white;
-    text-align: center;
-    padding: 2rem 1rem;
-    margin-top: 2rem;
 }
 
-.site-footer p {
-    color: rgba(255, 255, 255, 0.85);
-    margin-bottom: 0.5rem;
+footer p {
+    margin: 0.25rem 0;
 }
 
-.site-footer a {
-    color: #ffbf3f;
+footer a {
+    color: white;
+}
+
+footer a:hover {
+    color: var(--accent);
+}
+
+
+/* =========================================================
+   LAB 22 — POSITIONING AND CENTRING
+   ========================================================= */
+
+/* Fixed Back to Top button */
+
+a.back-to-top {
+    position: fixed;
+
+    bottom: 1.5rem;
+    right: 1.5rem;
+
+    z-index: 100;
+
+    background-color: var(--accent);
+    color: #22313f;
+
+    padding: 0.5rem 1rem;
+
     font-weight: 600;
+    border-radius: var(--radius);
+
+    text-decoration: none;
 }
 
-.site-footer a:hover {
-    color: white;
+a.back-to-top:hover {
+    background-color: #e99b13;
 }
 
+/* Thank-you page centring */
 
-/* =========================================================
-   LAB 18 — ATTRIBUTE SELECTORS AND PSEUDO-ELEMENTS
-   ========================================================= */
-
-a[target="_blank"]::after {
-    content: " ↗";
-    font-size: 0.8em;
+.thanks-page {
+    position: relative;
+    min-height: 60vh;
 }
 
-a:hover {
-    text-decoration: underline;
-}
+.thanks-box {
+    position: absolute;
 
-.content-section > p:first-of-type {
-    margin-top: 0.5rem;
-}
+    top: 50%;
+    left: 50%;
 
-.content-section > p:last-child {
-    margin-bottom: 0;
-}
+    transform: translate(-50%, -50%);
 
-::selection {
-    background-color: var(--accent-color);
-    color: var(--dark-color);
-}
+    width: 90%;
+    max-width: 420px;
 
+    padding: 2rem;
 
-/* =========================================================
-   LAB 20 — BACKGROUNDS, GRADIENTS AND OPACITY
-   ========================================================= */
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
 
-.gradient-example {
-    background-image: linear-gradient(
-        to right,
-        #173b67,
-        #2878b5
-    );
-    color: white;
-}
-
-.opacity-example {
-    background-color: rgba(23, 59, 103, 0.8);
-}
-
-.pattern-background {
-    background-color: var(--background-color);
-    background-image: url("../images/pattern.png");
-    background-repeat: repeat;
-    background-size: 180px;
-}
-
-
-/* =========================================================
-   THANK-YOU PAGE
-   ========================================================= */
-
-.thank-you-section {
-    max-width: 800px;
-    margin: 3rem auto;
     text-align: center;
-    padding: 3rem 2rem;
-    background-color: white;
-    border-radius: var(--large-radius);
-    box-shadow: var(--large-shadow);
-}
 
-.thank-you-section h2 {
-    color: var(--secondary-color);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
 }
 
 
 /* =========================================================
-   RESPONSIVE DESIGN
+   LAB 26 — RESPONSIVE DESIGN
+   GENERAL OVERFLOW FIXES
    ========================================================= */
 
-@media screen and (max-width: 1000px) {
+fieldset {
+    min-width: 0;
+}
 
-    .top-navigation {
-        align-items: flex-start;
-    }
+select,
+textarea {
+    max-width: 100%;
+}
 
-    .top-navigation .main-navigation {
-        gap: 0.35rem;
-    }
+.table-wrap {
+    overflow-x: auto;
+}
 
-    .top-navigation .main-navigation a {
-        font-size: 0.76rem;
-        padding: 0.45rem 0.6rem;
+
+/* =========================================================
+   LAB 26 — TABLET RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
 }
 
 
-@media screen and (max-width: 768px) {
+/* =========================================================
+   LAB 26 — PHONE RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        padding: 1.5rem 1rem;
+    }
+
+    .hero-text,
+    .hero-text h1,
+    .hero-text .tagline {
+        text-align: center;
+    }
 
     h1 {
         font-size: 2rem;
     }
 
-    h2 {
-        font-size: 1.5rem;
+    .project-grid,
+    .skills-grid {
+        grid-template-columns: 1fr;
     }
 
-    .hero {
-        padding: 1.5rem 1rem 2.5rem;
-    }
-
-    /* Stack the top navigation on small screens */
-    .top-navigation {
-        flex-direction: column;
-        align-items: center;
-        gap: 1rem;
-        margin-bottom: 2rem;
-    }
-
-    .top-navigation .main-navigation {
-        justify-content: center;
-    }
-
-    .main-navigation a {
-        padding: 0.55rem 0.75rem;
-    }
-
-    .content-section {
-        padding: 1.3rem;
-        margin: 1rem auto;
-    }
-
-    .profile-image {
-        width: 155px;
-        height: 155px;
-    }
-
-    .contact-form {
-        padding: 1rem;
-    }
-
-    .form-buttons {
-        flex-direction: column;
-    }
-
-    .form-buttons .btn {
+    .screenshot {
+        float: none;
         width: 100%;
+        margin: 0 0 1rem;
     }
 
-}
-
-
-@media screen and (max-width: 480px) {
-
-    body {
-        font-size: 0.93rem;
-    }
-
-    .hero h1 {
-        font-size: 1.8rem;
-    }
-
-    .content-section {
+    section,
+    aside {
         padding: 1rem;
     }
 
-    .academic-table th,
-    .academic-table td {
-        padding: 0.55rem;
-        font-size: 0.85rem;
+    nav a {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.8rem;
     }
 
-    .btn {
-        padding: 0.65rem 1rem;
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .skill-row {
+        flex-wrap: wrap;
+    }
+
+    .skill-row label,
+    .skill-row meter {
+        flex-basis: 100%;
+    }
+
+    .thanks-box {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        margin: 2rem auto;
     }
 
 }
 
 
 /* =========================================================
-   END OF STYLESHEET
+   LAB 26 — AUTOMATIC DARK MODE
+   ========================================================= */
+
+@media (prefers-color-scheme: dark) {
+
+    :root {
+        --primary: #6ea8ff;
+
+        --text: #e4e9f0;
+        --muted: #a9b6c6;
+
+        --bg: #0f1722;
+        --surface: #1b2635;
+        --border: #2c3a4d;
+
+        --overlay: rgba(15, 23, 34, 0.9);
+        --glow: #3a2e17;
+    }
+
+    mark {
+        color: var(--text);
+    }
+
+    h1,
+    h3,
+    dt {
+        color: var(--primary);
+    }
+
+    .card,
+    section,
+    .thanks-box,
+    table,
+    .contact-links p {
+        background-color: var(--surface);
+        color: var(--text);
+    }
+
+    #contact {
+        background:
+            linear-gradient(
+                var(--overlay),
+                var(--overlay)
+            ),
+            url('../images/contact-bg.jpg');
+
+        background-size: cover;
+        background-position: center;
+    }
+
+    input,
+    select,
+    textarea {
+        background-color: var(--surface);
+        color: var(--text);
+    }
+
+    tr:nth-child(even) {
+        background-color: var(--bg);
+    }
+
+    .btn-secondary {
+        color: white;
+    }
+
+}
+
+
+/* =========================================================
+   LAB 26 — TOUCHSCREEN BUTTON SIZING
+   ========================================================= */
+
+@media (pointer: coarse) {
+
+    .btn,
+    nav a {
+        min-height: 44px;
+    }
+
+}
+
+
+/* =========================================================
+   LAB 27 — TRANSITIONS
+   ========================================================= */
+
+.btn,
+nav a {
+    transition: background-color 0.3s ease;
+}
+
+.card img {
+    transition: opacity 0.3s ease;
+}
+
+.card {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* =========================================================
+   LAB 27 — CARD HOVER ANIMATION
+   ========================================================= */
+
+@media (hover: hover) {
+
+    .card:hover {
+        transform: translateY(-6px);
+
+        box-shadow:
+            0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+}
+
+
+/* =========================================================
+   LAB 27 — FADE UP HEADER TEXT
+   ========================================================= */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.hero-text {
+    animation: fadeUp 0.8s ease-out 0.2s both;
+}
+
+
+/* =========================================================
+   LAB 27 — SPIN LOGO
+   ========================================================= */
+
+@keyframes spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+#logo {
+    animation: spin 1s ease-out;
+}
+
+
+/* =========================================================
+   LAB 27 — PULSING NEW BADGE
+   ========================================================= */
+
+@keyframes pulse {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+.badge {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   LAB 27 — BACK TO TOP BOUNCE
+   ========================================================= */
+
+@keyframes bounce {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================================
+   LAB 27 — RESPECT REDUCED MOTION PREFERENCES
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+
+/* =========================================================
+   END OF CHAPTER 3 — PART II
+   LABS 21–27
    ========================================================= */

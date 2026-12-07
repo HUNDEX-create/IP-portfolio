@@ -1,885 +1,2036 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="The personal portfolio of Hundaol Begna Telbaso, showcasing academic background, programming skills, projects, and interests in technology.">
-    <meta name="keywords" content="Hundaol Begna Telbaso, portfolio, software engineering, programming, HTML, C++, Python">
-    <meta name="author" content="Hundaol Begna Telbaso">
+<head>
+    <!-- =========================================
+         1. DOCUMENT METADATA
+    ========================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Hundaol Begna Telbaso - Personal portfolio showcasing skills, projects, education, and interests in software engineering and technology.">
+
+    <meta name="keywords"
+          content="Hundaol, portfolio, software engineering, web development, programming, technology">
+
+    <meta name="author"
+          content="Hundaol Begna Telbaso">
+
+    <meta name="theme-color"
+          content="#101827">
 
     <title>Hundaol Begna Telbaso | Personal Portfolio</title>
 
-    <link rel="icon" href="images/ICON.jpeg" type="image/jpeg">
 
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- =========================================
+         2. EXTERNAL RESOURCES
+    ========================================== -->
 
-    <!-- External CSS -->
-    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet"
+          href="CSS/style.css">
+
+    <!-- Website Icon -->
+    <link rel="icon"
+          type="image/jpeg"
+          href="Images/ICON.jpeg">
+
+
+    <!-- =========================================
+         3. ADDITIONAL PAGE STYLES
+         These styles complement CSS/style.css.
+    ========================================== -->
+
+    <style>
+
+        /* General page improvements */
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        section {
+            scroll-margin-top: 100px;
+        }
+
+        .section-container {
+            width: min(1100px, 92%);
+            margin: 0 auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            margin-bottom: 10px;
+        }
+
+        .section-heading p {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .section-padding {
+            padding: 75px 0;
+        }
+
+        .muted-text {
+            opacity: 0.75;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .highlight {
+            font-weight: 700;
+        }
+
+        /* Header layout */
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            padding: 45px 5%;
+            min-height: 250px;
+        }
+
+        header #logo {
+            width: 100px;
+            height: 100px;
+            flex-shrink: 0;
+        }
+
+        header img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .hero-text {
+            flex: 1 1 300px;
+            text-align: left;
+        }
+
+        .hero-text h1 {
+            margin-bottom: 8px;
+        }
+
+        .hero-text p {
+            margin-top: 5px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        /* Navigation */
+
+        body > nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        body > nav a {
+            display: inline-block;
+            text-decoration: none;
+            padding: 14px 16px;
+        }
+
+        /* Buttons */
+
+        .button,
+        button {
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 11px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        /* Main content */
+
+        main {
+            width: 100%;
+        }
+
+        .content-card {
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        /* Skills */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .skill-panel {
+            padding: 22px;
+            border-radius: 12px;
+            min-width: 0;
+        }
+
+        .skill-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 14px 0;
+        }
+
+        .skill-row meter {
+            width: 100%;
+            max-width: 250px;
+        }
+
+        #skillsChart {
+            width: 100%;
+            max-width: 450px;
+            height: 250px;
+            display: block;
+            margin: 15px auto;
+        }
+
+        /* Projects */
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .project-grid article {
+            min-width: 0;
+        }
+
+        .project-image {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* Tables */
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+        }
+
+        /* Contact section */
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .contact-links p {
+            overflow-wrap: anywhere;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            font-family: inherit;
+        }
+
+        fieldset {
+            min-width: 0;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        /* Dialog */
+
+        dialog {
+            width: min(450px, 85%);
+            border: none;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, 0.65);
+        }
+
+        /* Video */
+
+        .video-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 25px auto;
+        }
+
+        .video-container video {
+            display: block;
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        /* Footer */
+
+        footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 25px 5%;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* Back-to-top button */
+
+        .back-to-top {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 100;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 1.4rem;
+        }
+
+        /* Responsive layout */
+
+        @media (max-width: 900px) {
+
+            .project-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 5%;
+            }
+
+            .hero-text {
+                text-align: center;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            body > nav {
+                position: relative;
+            }
+
+            body > nav a {
+                padding: 12px 10px;
+            }
+
+            .project-grid,
+            .skills-grid,
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .section-padding {
+                padding: 45px 0;
+            }
+
+            .skill-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .skill-row meter {
+                max-width: 100%;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+
+        }
+
+        /* Dark mode support */
+
+        @media (prefers-color-scheme: dark) {
+
+            .content-card,
+            .skill-panel {
+                color: inherit;
+            }
+
+        }
+
+        /* Touch-screen accessibility */
+
+        @media (pointer: coarse) {
+
+            button,
+            .button,
+            nav a,
+            input,
+            select {
+                min-height: 44px;
+            }
+
+        }
+
+        /* Reduced motion accessibility */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+        }
+
+    </style>
+
 </head>
+
 
 <body>
 
+
     <!-- =========================================
-         HEADER
+         4. WEBSITE HEADER
+         Lab 23: Flexbox
     ========================================== -->
-    <header id="top" class="hero">
 
-        <!-- TOP NAVIGATION: HIRE ME LEFT, MENU RIGHT -->
-        <div class="top-navigation">
+    <header id="top">
 
-            <div class="top-left">
-                <button type="button" id="hireButton" class="btn">
-                    Hire Me
-                </button>
-            </div>
-
-            <nav class="main-navigation" aria-label="Main navigation">
-                <a href="#about">About Me</a>
-                <a href="#inspiration">Inspiration</a>
-                <a href="#featured-video">Video</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="#education">Education</a>
-                <a href="#contact">Contact</a>
-                <a href="projects.html">More Projects</a>
-            </nav>
-
-        </div>
-
-        <!-- PERSONAL CANVAS LOGO -->
-        <canvas id="logo" width="120" height="120">
-            Your browser does not support HTML5 Canvas.
-            HBT - Hundaol Begna Telbaso
+        <!-- Canvas logo -->
+        <canvas id="logo"
+                width="120"
+                height="120"
+                aria-label="Hundaol portfolio logo">
+            Your browser does not support canvas.
         </canvas>
 
-        <!-- PROFILE INTRODUCTION -->
-        <h1>Hundaol Begna Telbaso</h1>
 
-        <figure class="profile-figure">
-            <img
-                src="images/profile.JPG"
-                alt="Profile photograph of Hundaol Begna Telbaso"
-                width="200"
-                class="profile-image"
-            >
-            <figcaption>Welcome to my personal portfolio.</figcaption>
-        </figure>
+        <!-- Profile image -->
+        <img src="Images/profile.JPG"
+             alt="Portrait of Hundaol Begna Telbaso"
+             width="150"
+             height="150">
 
-        <p class="tagline">
-            <strong>Software Engineering Enthusiast | Programmer | Technology Explorer</strong>
-        </p>
 
-        <p class="hero-description">
-            I am passionate about programming, problem-solving, technology,
-            and continuous learning. I enjoy exploring how technology can
-            solve real-world problems and create meaningful opportunities.
-        </p>
+        <!-- Hero text -->
+        <div class="hero-text">
 
-        <!-- HIRE ME DIALOG -->
-        <dialog id="hireDialog" class="dialog-box">
+            <p class="muted-text">
+                WELCOME TO MY PERSONAL PORTFOLIO
+            </p>
 
-            <h2>Let's Work Together!</h2>
+            <h1>
+                Hundaol Begna Telbaso
+            </h1>
 
             <p>
-                Thank you for your interest in working with me.
-                You can contact me through my email or explore my CV.
+                Software Engineering Enthusiast |
+                Technology Explorer |
+                Lifelong Learner
             </p>
 
             <p>
-                <a href="mailto:hundebegna@gmail.com">
-                    Contact Me by Email
+                Exploring the intersection of technology,
+                creativity, science, and problem-solving.
+            </p>
+
+
+            <div class="hero-actions">
+
+                <button type="button"
+                        class="button"
+                        id="hireButton">
+
+                    Let's Connect
+
+                </button>
+
+                <a href="files/cv.pdf"
+                   class="button"
+                   download>
+
+                    Download CV
+
                 </a>
-            </p>
 
-            <p>
-                <a href="files/cv.pdf" download>
-                    Download My <abbr title="Curriculum Vitae">CV</abbr>
-                </a>
-            </p>
+            </div>
 
-            <button type="button" id="closeDialog" class="btn">
-                Close
-            </button>
-
-        </dialog>
+        </div>
 
     </header>
 
 
+
     <!-- =========================================
-         MAIN CONTENT
+         5. STICKY NAVIGATION
+         Lab 22: Positioning and z-index
+         Lab 23: Flexbox
     ========================================== -->
-    <main class="container">
-
-        <!-- ABOUT ME -->
-        <section id="about" class="content-section">
 
-            <h2>About Me</h2>
-
-            <p>
-                Hello! My name is Hundaol Begna Telbaso. I am interested in
-                software development, computer science, and the ways
-                technology can improve people's lives.
-            </p>
-
-            <p>
-                My interests include programming, problem-solving,
-                web development, computer systems, and exploring emerging
-                technologies.
-            </p>
-
-            <p>
-                I enjoy learning how different technologies work together
-                to build useful applications. I believe that curiosity,
-                discipline, and consistent practice are essential for
-                becoming a better developer.
-            </p>
+    <nav aria-label="Main navigation">
 
-            <p>
-                I am particularly interested in understanding how
-                <abbr title="HyperText Markup Language">HTML</abbr> structures
-                the web and how software development can connect people,
-                ideas, and technology.
-            </p>
+        <a href="#about">About</a>
 
-        </section>
+        <a href="#inspiration">Inspiration</a>
 
+        <a href="#video">Video</a>
 
-        <!-- INSPIRATION -->
-        <section id="inspiration" class="content-section">
-
-            <h2>My Inspiration</h2>
+        <a href="#skills">Skills</a>
 
-            <p>
-                I am inspired by people who use knowledge, creativity,
-                and technology to solve difficult problems.
-            </p>
-
-            <blockquote>
-                <p>
-                    Great software is not simply about writing code.
-                    It is about understanding problems and creating
-                    solutions that are useful, reliable, and meaningful.
-                </p>
-            </blockquote>
-
-            <p>
-                One of the books that has influenced my thinking about
-                software development is
-                <cite>Clean Code</cite> by Robert C. Martin.
-            </p>
-
-            <h3>Technology and Learning</h3>
-
-            <p>
-                I also enjoy learning from educational technology
-                videos and online programming resources.
-            </p>
-
-        </section>
-
-
-        <!-- FEATURED VIDEO -->
-        <section id="featured-video" class="content-section">
-
-            <h2>Featured Video: Building a Personal Portfolio</h2>
-
-            <p>
-                A professional portfolio is an important way for developers
-                to present their technical skills, showcase their projects,
-                and share their learning journey.
-            </p>
-
-            <p>
-                The following video explores the process of building
-                a responsive personal portfolio website.
-            </p>
-
-            <figure class="video-container">
-
-                <iframe
-                    width="560"
-                    height="315"
-                    src="https://www.youtube.com/embed/AKNvTxWOdKw"
-                    title="Responsive Personal Portfolio Website Tutorial"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen>
-                </iframe>
-
-                <figcaption>
-                    Learning about personal portfolio website development.
-                </figcaption>
-
-            </figure>
-
-            <p>
-                <a
-                    href="https://www.youtube.com/watch?v=AKNvTxWOdKw"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    Watch this video directly on YouTube
-                </a>
-            </p>
-
-        </section>
-
-
-        <!-- SKILLS -->
-        <section id="skills" class="content-section">
-
-            <h2>My Skills</h2>
-
-            <h3>Programming Languages</h3>
-
-            <ul class="skills-list">
-                <li>C++</li>
-                <li>Python</li>
-                <li>SQL</li>
-                <li>HTML</li>
-            </ul>
-
-            <h3>Technical Areas</h3>
-
-            <ul class="skills-list">
-                <li>Software Development</li>
-                <li>Data Structures and Algorithms</li>
-                <li>Web Development</li>
-                <li>Database Management</li>
-                <li>Problem-Solving</li>
-            </ul>
-
-            <h3>Tools and Technologies</h3>
-
-            <ul class="skills-list">
-                <li>Visual Studio Code</li>
-                <li>Git and GitHub</li>
-                <li>MySQL</li>
-                <li>Windows Development Environment</li>
-            </ul>
-
-            <h3>Skill Levels</h3>
-
-            <div class="skill-item">
-                <label>HTML — 60%</label>
-                <meter value="0.6" min="0" max="1">60%</meter>
-            </div>
-
-            <div class="skill-item">
-                <label>C++ — 60%</label>
-                <meter value="0.6" min="0" max="1">60%</meter>
-            </div>
-
-            <div class="skill-item">
-                <label>Python — 50%</label>
-                <meter value="0.5" min="0" max="1">50%</meter>
-            </div>
-
-            <div class="skill-item">
-                <label>JavaScript — 20%</label>
-                <meter
-                    value="0.2"
-                    min="0"
-                    max="1"
-                    low="0.3"
-                    high="0.7"
-                    optimum="1">
-                    20%
-                </meter>
-            </div>
-
-            <h3>Visual Representation of My Skills</h3>
-
-            <p>
-                The following chart illustrates my current learning
-                progress across four programming technologies.
-            </p>
-
-            <div class="chart-container">
-                <canvas id="skillsChart" width="300" height="150">
-                    Your browser does not support HTML5 Canvas.
-                    Skills: HTML 60%, C++ 60%, Python 50%, JavaScript 20%.
-                </canvas>
-            </div>
+        <a href="#projects">Projects</a>
 
-            <h3>Learning Progress</h3>
-
-            <p>Previous Software Engineering studies:</p>
+        <a href="#education">Education</a>
 
-            <progress id="degreeProgress" value="40" max="100">
-                40%
-            </progress>
+        <a href="#contact">Contact</a>
 
-            <p>
-                <small>
-                    This is an illustrative progress indicator, not an
-                    official degree-completion percentage.
-                </small>
-            </p>
-
-            <h3>My Learning Roadmap</h3>
-
-            <ol>
-                <li>Strengthen programming fundamentals.</li>
-                <li>Improve data structures and algorithms.</li>
-                <li>Build practical web development projects.</li>
-                <li>Develop stronger database management skills.</li>
-                <li>Explore advanced software engineering concepts.</li>
-            </ol>
-
-        </section>
-
-
-        <!-- PROJECTS -->
-        <section id="projects" class="content-section">
-
-            <h2>My Projects</h2>
-
-            <p>
-                Below are some of the projects I have worked on as part
-                of my programming and software development learning.
-            </p>
-
-            <article class="card">
+    </nav>
 
-                <h3>Calculator Application</h3>
 
-                <figure class="project-figure">
-                    <img
-                        src="images/calculator.png"
-                        alt="Screenshot of my calculator application"
-                        width="350"
-                        class="project-image"
-                    >
-                    <figcaption>Calculator application project.</figcaption>
-                </figure>
 
-                <p>
-                    A calculator application developed to practice
-                    programming logic, mathematical operations,
-                    and user interaction.
-                </p>
-
-            </article>
-
-            <article class="card">
-
-                <h3>Library Management System</h3>
-
-                <figure class="project-figure">
-                    <img
-                        src="images/library.png"
-                        alt="Screenshot of my library management system"
-                        width="350"
-                        class="project-image"
-                    >
-                    <figcaption>Library management system project.</figcaption>
-                </figure>
-
-                <p>
-                    A library management project designed to explore
-                    how software can organize information and support
-                    common library operations.
-                </p>
+    <!-- =========================================
+         6. HIRE ME DIALOG
+    ========================================== -->
 
-            </article>
+    <dialog id="hireDialog">
 
-            <p>
-                <a href="projects.html" class="btn">
-                    Explore My Projects in Detail
-                </a>
-            </p>
+        <h2>Let's Work Together!</h2>
 
-        </section>
+        <p>
+            Thank you for your interest in connecting with me.
+            I am always interested in learning, collaboration,
+            and meaningful technology projects.
+        </p>
 
+        <p>
+            You can reach me through my email or social media
+            profiles in the contact section.
+        </p>
 
-        <!-- EDUCATION -->
-        <section id="education" class="content-section">
+        <div class="hero-actions">
 
-            <h2>Education</h2>
+            <a href="mailto:hundaoltelbaso@gmail.com"
+               class="button">
 
-            <article>
-                <h3>Secondary Education</h3>
+                Send Email
 
-                <p>
-                    <strong>Ambo University Special Secondary School</strong>
-                </p>
+            </a>
 
-                <p>Natural Science Stream</p>
+            <button type="button"
+                    id="closeDialog">
 
-                <p>
-                    I developed a strong interest in mathematics,
-                    physics, science, and technology during my
-                    secondary school education.
-                </p>
-            </article>
+                Close
 
-            <article>
-                <h3>Previous University Studies</h3>
-
-                <p>
-                    <strong>
-                        <abbr title="Addis Ababa Science and Technology University">AASTU</abbr>
-                    </strong>
-                </p>
-
-                <p>Software Engineering</p>
-
-                <p>
-                    My previous university studies introduced me to
-                    software engineering principles, programming,
-                    computer systems, and problem-solving.
-                </p>
-
-                <p>
-                    My recorded cumulative grade point average was
-                    <strong>3.85</strong>.
-                </p>
-            </article>
-
-            <h3>Academic Summary</h3>
-
-            <div class="table-container">
-
-                <table class="academic-table">
-
-                    <caption>Academic Performance Summary</caption>
-
-                    <thead>
-                        <tr>
-                            <th scope="col">Academic Information</th>
-                            <th scope="col">Recorded Result</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        <tr>
-                            <th scope="row">Field of Study</th>
-                            <td>Software Engineering</td>
-                        </tr>
-
-                        <tr>
-                            <th scope="row">University</th>
-                            <td>AASTU</td>
-                        </tr>
-
-                        <tr>
-                            <th scope="row">Confirmed Credit Hours</th>
-                            <td>56</td>
-                        </tr>
-
-                        <tr>
-                            <th scope="row">Cumulative GPA</th>
-                            <td>3.85</td>
-                        </tr>
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </section>
-
-
-        <!-- CONTACT -->
-        <section id="contact" class="content-section contact-section">
-
-            <h2>Contact Me</h2>
-
-            <p>
-                I welcome opportunities to connect, learn, collaborate,
-                and discuss technology and software development.
-            </p>
-
-            <h3>Contact Information</h3>
-
-            <address class="contact-information">
-
-                <p>
-                    Email:
-                    <a href="mailto:hundebegna@gmail.com">
-                        hundebegna@gmail.com
-                    </a>
-                </p>
-
-                <p>
-                    Phone:
-                    <a href="tel:+251960133427">
-                        +251 960 133 427
-                    </a>
-                </p>
-
-                <p>
-                    GitHub:
-                    <a
-                        href="https://github.com/HUNDEX-create"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        HUNDEX-create
-                    </a>
-                </p>
-
-                <p>
-                    LinkedIn:
-                    <a
-                        href="https://www.linkedin.com/in/hundaol-begna-telbaso-0453063a9/"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        My LinkedIn Profile
-                    </a>
-                </p>
-
-            </address>
-
-            <h3>My <abbr title="Curriculum Vitae">CV</abbr></h3>
-
-            <p>
-                <a href="files/cv.pdf" download>
-                    Download My CV
-                </a>
-            </p>
-
-
-            <!-- CONTACT FORM -->
-            <h3>Send Me a Message</h3>
-
-            <form
-                class="contact-form"
-                action="thank-you.html"
-                method="post"
-                enctype="multipart/form-data">
-
-                <fieldset>
-
-                    <legend>Personal Information</legend>
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+
+    <!-- =========================================
+         7. MAIN CONTENT
+    ========================================== -->
+
+    <main>
+
+
+        <!-- =====================================
+             ABOUT SECTION
+        ====================================== -->
+
+        <section id="about"
+                 class="section-padding">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <h2>About Me</h2>
 
                     <p>
-                        <label for="fullname">Full Name:</label>
-                        <input
-                            type="text"
-                            id="fullname"
-                            name="fullname"
-                            placeholder="Enter your full name"
-                            required
-                            minlength="3"
-                        >
+                        A little introduction about who I am,
+                        what motivates me, and what I enjoy exploring.
                     </p>
 
-                    <p>
-                        <label for="email">Email Address:</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="example@email.com"
-                            required
-                        >
-                    </p>
-
-                    <p>
-                        <label for="phone">Phone Number:</label>
-                        <input
-                            type="tel"
-                            id="phone"
-                            name="phone"
-                            placeholder="+251..."
-                        >
-                    </p>
-
-                </fieldset>
-
-
-                <fieldset>
-
-                    <legend>Message Details</legend>
-
-                    <p>
-                        <label for="reason">Reason for Contact:</label>
-
-                        <select id="reason" name="reason" required>
-
-                            <option value="">Select a reason</option>
-
-                            <optgroup label="Professional">
-                                <option value="collaboration">Collaboration</option>
-                                <option value="project">Project Discussion</option>
-                                <option value="employment">Employment Opportunity</option>
-                            </optgroup>
-
-                            <optgroup label="Other">
-                                <option value="academic">Academic Discussion</option>
-                                <option value="general">General Inquiry</option>
-                            </optgroup>
-
-                        </select>
-                    </p>
-
-                    <p>
-                        <label for="message">Your Message:</label>
-                        <textarea
-                            id="message"
-                            name="message"
-                            rows="6"
-                            cols="40"
-                            placeholder="Write your message here..."
-                            required
-                            minlength="10"
-                        ></textarea>
-                    </p>
-
-                    <p>
-                        <label for="preferredDate">Preferred Contact Date:</label>
-                        <input
-                            type="date"
-                            id="preferredDate"
-                            name="preferredDate"
-                        >
-                    </p>
-
-                    <p>
-                        <label for="duration">Preferred Meeting Duration:</label>
-                        <input
-                            type="number"
-                            id="duration"
-                            name="duration"
-                            min="15"
-                            max="180"
-                            step="15"
-                            placeholder="Minutes"
-                        >
-                    </p>
-
-                    <p>
-                        <label for="budget">Project Budget (if applicable):</label>
-
-                        <select id="budget" name="budget">
-                            <option value="">Select a range</option>
-                            <option value="under-100">Below $100</option>
-                            <option value="100-500">$100–$500</option>
-                            <option value="500-1000">$500–$1,000</option>
-                            <option value="above-1000">Above $1,000</option>
-                        </select>
-                    </p>
-
-                    <p>
-                        <label for="color">Choose a Preferred Theme Color:</label>
-                        <input
-                            type="color"
-                            id="color"
-                            name="color"
-                            value="#0000ff"
-                        >
-                    </p>
-
-                    <p>
-                        <label for="attachment">Attach a File (optional):</label>
-                        <input
-                            type="file"
-                            id="attachment"
-                            name="attachment"
-                            accept=".pdf,.doc,.docx,.jpg,.png"
-                        >
-                    </p>
-
-                    <div class="consent-option">
-                        <input
-                            type="checkbox"
-                            id="consent"
-                            name="consent"
-                            value="yes"
-                            required
-                        >
-
-                        <label for="consent">
-                            I agree to be contacted regarding this message.
-                        </label>
-                    </div>
-
-                </fieldset>
-
-                <div class="form-buttons">
-                    <button type="submit" class="btn">Send Message</button>
-                    <button type="reset" class="btn secondary-btn">Clear Form</button>
                 </div>
 
-            </form>
 
-            <p>
-                <small>
-                    Note: This form demonstrates HTML form structure,
-                    validation, POST submission, and multipart encoding.
-                    A working POST submission requires a server-side
-                    endpoint to process the submitted information.
-                </small>
-            </p>
+                <article class="content-card">
 
+                    <h3>Who Am I?</h3>
 
-            <!-- IMAGE MAP -->
-            <h3>Explore My Portfolio Image</h3>
+                    <p>
+                        Hello! My name is
+                        <strong>Hundaol Begna Telbaso</strong>.
+                        I am passionate about technology,
+                        programming, science, and continuous learning.
+                    </p>
 
-            <p>Click the image to visit my GitHub profile.</p>
+                    <p>
+                        I enjoy understanding how things work,
+                        solving challenging problems, and turning
+                        ideas into practical solutions.
+                    </p>
 
-            <img
-                src="images/banner.png"
-                alt="Portfolio banner"
-                width="500"
-                class="portfolio-banner"
-                usemap="#portfolioMap"
-            >
+                    <p>
+                        My interests include software development,
+                        computer science, artificial intelligence,
+                        physics, astronomy, and emerging technologies.
+                    </p>
 
-            <map name="portfolioMap">
-                <area
-                    shape="rect"
-                    coords="0,0,500,300"
-                    href="https://github.com/HUNDEX-create"
-                    alt="Visit my GitHub profile"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-            </map>
+                    <p>
+                        I believe that curiosity, discipline,
+                        creativity, and consistent effort are
+                        essential ingredients for meaningful growth.
+                    </p>
+
+                </article>
 
 
-            <!-- AUDIO -->
-            <h3>Audio Introduction</h3>
+                <article class="content-card">
 
-            <p>My audio introduction will be available here.</p>
+                    <h3>My Interests</h3>
 
-            <audio controls>
-                <source src="media/intro.mp3" type="audio/mpeg">
-                <source src="media/intro.ogg" type="audio/ogg">
-                Your browser does not support the audio element.
-            </audio>
+                    <ul>
+
+                        <li>Software Engineering</li>
+
+                        <li>Web Development</li>
+
+                        <li>Artificial Intelligence</li>
+
+                        <li>Computer Science</li>
+
+                        <li>Physics and Astronomy</li>
+
+                        <li>Technology and Innovation</li>
+
+                        <li>Problem Solving</li>
+
+                        <li>Research and Independent Learning</li>
+
+                    </ul>
+
+                </article>
+
+
+                <article class="content-card">
+
+                    <h3>A Short Introduction</h3>
+
+                    <p>
+                        You can listen to my introduction below.
+                    </p>
+
+
+                    <audio controls preload="metadata">
+
+                        <source src="media/intro.mp3"
+                                type="audio/mpeg">
+
+                        <source src="media/intro.ogg"
+                                type="audio/ogg">
+
+                        Your browser does not support audio playback.
+
+                    </audio>
+
+                </article>
+
+            </div>
 
         </section>
+
+
+
+        <!-- =====================================
+             INSPIRATION SECTION
+        ====================================== -->
+
+        <section id="inspiration"
+                 class="section-padding">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <h2>What Inspires Me?</h2>
+
+                    <p>
+                        The ideas and principles that shape
+                        my approach to learning and development.
+                    </p>
+
+                </div>
+
+
+                <article class="content-card">
+
+                    <h3>Curiosity and Discovery</h3>
+
+                    <p>
+                        I am fascinated by the universe,
+                        the laws of nature, and the technologies
+                        humans develop to understand the world.
+                    </p>
+
+                    <p>
+                        Exploring scientific questions motivates
+                        me to think critically and approach
+                        problems from different perspectives.
+                    </p>
+
+                </article>
+
+
+                <article class="content-card">
+
+                    <h3>Learning Through Challenges</h3>
+
+                    <p>
+                        I believe that difficult problems are
+                        opportunities to develop new skills.
+                        Every challenge provides a chance
+                        to learn something valuable.
+                    </p>
+
+                </article>
+
+
+                <article class="content-card">
+
+                    <h3>My Personal Philosophy</h3>
+
+                    <blockquote>
+
+                        "Never stop asking questions.
+                        Never stop learning.
+                        Never stop improving."
+
+                    </blockquote>
+
+                    <p class="muted-text">
+                        A personal reminder to remain curious,
+                        consistent, and open to new possibilities.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             FEATURED VIDEO SECTION
+        ====================================== -->
+
+        <section id="video"
+                 class="section-padding">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <h2>Featured Video</h2>
+
+                    <p>
+                        A space to share a video related to
+                        my interests, projects, or learning journey.
+                    </p>
+
+                </div>
+
+
+                <article class="content-card">
+
+                    <h3>Technology, Science and Innovation</h3>
+
+                    <p>
+                        This section can be used to showcase
+                        a video presentation, project demonstration,
+                        or educational content.
+                    </p>
+
+                    <!--
+                        To add your own video:
+                        1. Place the video inside the media folder.
+                        2. Replace the example source below.
+                        3. Use the correct video filename.
+                    -->
+
+                    <div class="video-container">
+
+                        <video controls
+                               preload="metadata"
+                               poster="Images/banner.png">
+
+                            <!-- Add your video source here -->
+
+                            Your browser does not support HTML5 video.
+
+                        </video>
+
+                    </div>
+
+                    <p class="muted-text text-center">
+                        Video demonstration area.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             SKILLS SECTION
+             Lab 24: CSS Grid
+        ====================================== -->
+
+        <section id="skills"
+                 class="section-padding">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <h2>My Skills and Learning Journey</h2>
+
+                    <p>
+                        Technologies and concepts I am interested
+                        in developing and exploring.
+                    </p>
+
+                </div>
+
+
+                <div class="skills-grid">
+
+
+                    <!-- Skill Panel 1 -->
+
+                    <article class="skill-panel">
+
+                        <h3>Programming</h3>
+
+                        <div class="skill-row">
+
+                            <span>Java</span>
+
+                            <span>Learning</span>
+
+                        </div>
+
+                        <div class="skill-row">
+
+                            <span>C++</span>
+
+                            <span>Learning</span>
+
+                        </div>
+
+                        <div class="skill-row">
+
+                            <span>HTML</span>
+
+                            <span>Learning</span>
+
+                        </div>
+
+                        <div class="skill-row">
+
+                            <span>CSS</span>
+
+                            <span>Learning</span>
+
+                        </div>
+
+                        <div class="skill-row">
+
+                            <span>JavaScript</span>
+
+                            <span>Learning</span>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- Skill Panel 2 -->
+
+                    <article class="skill-panel">
+
+                        <h3>Technical Interests</h3>
+
+                        <ul>
+
+                            <li>Web Development</li>
+
+                            <li>Object-Oriented Programming</li>
+
+                            <li>Data Structures</li>
+
+                            <li>Computer Architecture</li>
+
+                            <li>Artificial Intelligence</li>
+
+                            <li>Embedded Systems</li>
+
+                        </ul>
+
+                    </article>
+
+
+
+                    <!-- Skill Panel 3 -->
+
+                    <article class="skill-panel">
+
+                        <h3>Skills Visualization</h3>
+
+                        <p>
+                            A visual representation of the
+                            programming topics I am exploring.
+                        </p>
+
+                        <canvas id="skillsChart"
+                                width="450"
+                                height="250">
+
+                            Your browser does not support canvas.
+
+                        </canvas>
+
+                        <p class="muted-text text-center">
+                            Learning areas visualization.
+                        </p>
+
+                    </article>
+
+
+
+                    <!-- Skill Panel 4 -->
+
+                    <article class="skill-panel">
+
+                        <h3>My Learning Roadmap</h3>
+
+                        <ol>
+
+                            <li>Strengthen programming fundamentals</li>
+
+                            <li>Master data structures and algorithms</li>
+
+                            <li>Build responsive web applications</li>
+
+                            <li>Explore databases and backend development</li>
+
+                            <li>Study artificial intelligence</li>
+
+                            <li>Develop practical software projects</li>
+
+                        </ol>
+
+                    </article>
+
+
+                </div>
+
+
+
+                <!-- Tools and Technologies -->
+
+                <article class="content-card">
+
+                    <h3>Tools I Use</h3>
+
+                    <dl>
+
+                        <dt><strong>Visual Studio Code</strong></dt>
+
+                        <dd>
+                            My code editor for programming
+                            and web development.
+                        </dd>
+
+
+                        <dt><strong>Git and GitHub</strong></dt>
+
+                        <dd>
+                            Tools for version control
+                            and managing software projects.
+                        </dd>
+
+
+                        <dt><strong>Web Browser Developer Tools</strong></dt>
+
+                        <dd>
+                            Used to inspect, debug,
+                            and test web applications.
+                        </dd>
+
+
+                    </dl>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             PROJECTS SECTION
+             Lab 21: Float and Overflow
+             Lab 24: CSS Grid
+        ====================================== -->
+
+        <section id="projects"
+                 class="section-padding">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <h2>My Projects</h2>
+
+                    <p>
+                        A collection of projects that demonstrate
+                        my interest in programming and problem-solving.
+                    </p>
+
+                </div>
+
+
+                <div class="project-grid">
+
+
+                    <!-- Project 1 -->
+
+                    <article class="content-card">
+
+                        <img src="Images/calculator.png"
+                             alt="Calculator project screenshot"
+                             class="project-image"
+                             loading="lazy">
+
+                        <h3>Calculator Application</h3>
+
+                        <p>
+                            A calculator project designed to perform
+                            basic mathematical operations.
+                        </p>
+
+                        <p>
+                            <strong>Technologies:</strong>
+                            HTML, CSS, JavaScript
+                        </p>
+
+                        <a href="projects.html">
+                            View Project Details
+                        </a>
+
+                    </article>
+
+
+
+                    <!-- Project 2 -->
+
+                    <article class="content-card">
+
+                        <img src="Images/library.png"
+                             alt="Library management project screenshot"
+                             class="project-image"
+                             loading="lazy">
+
+                        <h3>
+                            Library Management System
+
+                            <span class="badge">
+                                New
+                            </span>
+
+                        </h3>
+
+                        <p>
+                            A project focused on organizing
+                            library information and managing
+                            book-related records.
+                        </p>
+
+                        <p>
+                            <strong>Technologies:</strong>
+                            Programming and database concepts
+                        </p>
+
+                        <a href="projects.html">
+                            View Project Details
+                        </a>
+
+                    </article>
+
+
+
+                    <!-- Project 3 -->
+
+                    <article class="content-card">
+
+                        <img src="Images/banner.png"
+                             alt="Personal portfolio project banner"
+                             class="project-image"
+                             loading="lazy">
+
+                        <h3>Personal Portfolio Website</h3>
+
+                        <p>
+                            A responsive personal website
+                            presenting my interests, skills,
+                            projects, and contact information.
+                        </p>
+
+                        <p>
+                            <strong>Technologies:</strong>
+                            HTML, CSS, JavaScript
+                        </p>
+
+                        <a href="projects.html">
+                            View Project Details
+                        </a>
+
+                    </article>
+
+
+                </div>
+
+
+                <div class="text-center"
+                     style="margin-top: 30px;">
+
+                    <a href="projects.html"
+                       class="button">
+
+                        Explore All Projects
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             EDUCATION SECTION
+        ====================================== -->
+
+        <section id="education"
+                 class="section-padding">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <h2>Education and Development</h2>
+
+                    <p>
+                        My academic background and continuous
+                        learning activities.
+                    </p>
+
+                </div>
+
+
+                <article class="content-card">
+
+                    <h3>Academic Background</h3>
+
+                    <p>
+                        I completed my secondary education
+                        at Ambo University Special Secondary School.
+                    </p>
+
+                    <p>
+                        My academic interests include natural science,
+                        mathematics, physics, computer science,
+                        and technology.
+                    </p>
+
+                </article>
+
+
+                <article class="content-card">
+
+                    <h3>STEM Training</h3>
+
+                    <p>
+                        I participated in STEM training covering
+                        introductory electronics, computer laboratory
+                        activities, and 3D printing.
+                    </p>
+
+                    <p>
+                        These experiences strengthened my interest
+                        in practical technology and engineering.
+                    </p>
+
+                </article>
+
+
+                <article class="content-card">
+
+                    <h3>Academic and Technical Interests</h3>
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Area</th>
+
+                                    <th>Interest</th>
+
+                                    <th>Focus</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                <tr>
+
+                                    <td>Computer Science</td>
+
+                                    <td>High</td>
+
+                                    <td>Programming and algorithms</td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td>Physics</td>
+
+                                    <td>High</td>
+
+                                    <td>Scientific understanding</td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td>Artificial Intelligence</td>
+
+                                    <td>High</td>
+
+                                    <td>Intelligent systems</td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td>Engineering</td>
+
+                                    <td>High</td>
+
+                                    <td>Technology and innovation</td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             CONTACT SECTION
+        ====================================== -->
+
+        <section id="contact"
+                 class="section-padding">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <h2>Get In Touch</h2>
+
+                    <p>
+                        Have a question, project idea,
+                        or opportunity to discuss?
+                        Feel free to contact me.
+                    </p>
+
+                </div>
+
+
+                <div class="contact-layout">
+
+
+                    <!-- Contact information -->
+
+                    <article class="content-card">
+
+                        <h3>Contact Information</h3>
+
+                        <div class="contact-links">
+
+                            <p>
+
+                                <strong>Email:</strong>
+
+                                <a href="mailto:hundaoltelbaso@gmail.com">
+
+                                    hundaoltelbaso@gmail.com
+
+                                </a>
+
+                            </p>
+
+
+                            <p>
+
+                                <strong>Phone:</strong>
+
+                                <a href="tel:+251960133427">
+
+                                    +251 960 133 427
+
+                                </a>
+
+                            </p>
+
+
+                            <p>
+
+                                <strong>LinkedIn:</strong>
+
+                                <a href="https://www.linkedin.com/in/hundaol-begna-telbaso-0453063a9/"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+
+                                    Visit my LinkedIn profile
+
+                                </a>
+
+                            </p>
+
+
+                            <p>
+
+                                <strong>GitHub:</strong>
+
+                                <a href="https://github.com/HUNDEX-create"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+
+                                    Visit my GitHub profile
+
+                                </a>
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- Contact form -->
+
+                    <article class="content-card">
+
+                        <h3>Send Me a Message</h3>
+
+                        <form action="thank-you.html"
+                              method="get">
+
+                            <label for="name">
+                                Your Name
+                            </label>
+
+                            <input type="text"
+                                   id="name"
+                                   name="name"
+                                   placeholder="Enter your full name"
+                                   required>
+
+
+                            <label for="email">
+                                Your Email
+                            </label>
+
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   placeholder="Enter your email address"
+                                   required>
+
+
+                            <label for="subject">
+                                Subject
+                            </label>
+
+                            <select id="subject"
+                                    name="subject"
+                                    required>
+
+                                <option value="">
+                                    Select a subject
+                                </option>
+
+                                <option value="collaboration">
+                                    Collaboration
+                                </option>
+
+                                <option value="project">
+                                    Project Discussion
+                                </option>
+
+                                <option value="question">
+                                    General Question
+                                </option>
+
+                                <option value="other">
+                                    Other
+                                </option>
+
+                            </select>
+
+
+                            <label for="message">
+                                Your Message
+                            </label>
+
+                            <textarea id="message"
+                                      name="message"
+                                      placeholder="Write your message here..."
+                                      required></textarea>
+
+
+                            <button type="submit"
+                                    class="button">
+
+                                Send Message
+
+                            </button>
+
+                        </form>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
 
     </main>
 
 
-    <!-- FOOTER -->
-    <footer class="site-footer">
 
-        <p>
-            &copy; 2026 Hundaol Begna Telbaso.
-            All rights reserved.
-        </p>
+    <!-- =========================================
+         8. FOOTER
+         Lab 23: Flexbox
+    ========================================== -->
 
-        <p>
-            Last updated:
-            <time datetime="2026-11-05">5 November 2026</time>
-        </p>
+    <footer>
 
-        <p>
-            <a href="#top">Back to Top</a>
-        </p>
+        <div>
+
+            <p>
+                &copy; <span id="currentYear"></span>
+                Hundaol Begna Telbaso.
+            </p>
+
+            <p class="muted-text">
+                Designed and developed with curiosity and creativity.
+            </p>
+
+        </div>
+
+
+        <div class="contact-links">
+
+            <a href="mailto:hundaoltelbaso@gmail.com">
+                Email
+            </a>
+
+            <a href="https://github.com/HUNDEX-create"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                GitHub
+
+            </a>
+
+            <a href="https://www.linkedin.com/in/hundaol-begna-telbaso-0453063a9/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                LinkedIn
+
+            </a>
+
+        </div>
 
     </footer>
 
 
-    <!-- JAVASCRIPT -->
+
+    <!-- =========================================
+         9. BACK TO TOP BUTTON
+         Lab 22: Fixed positioning and z-index
+    ========================================== -->
+
+    <a href="#top"
+       class="back-to-top"
+       aria-label="Back to top"
+       title="Back to top">
+
+        ↑
+
+    </a>
+
+
+
+    <!-- =========================================
+         10. JAVASCRIPT
+    ========================================== -->
+
     <script>
 
-        // HIRE ME DIALOG
-        const hireButton = document.getElementById("hireButton");
-        const hireDialog = document.getElementById("hireDialog");
-        const closeDialog = document.getElementById("closeDialog");
 
-        hireButton.addEventListener("click", function () {
-            hireDialog.showModal();
-        });
+        /* =====================================
+           A. HIRE ME DIALOG
+        ====================================== */
 
-        closeDialog.addEventListener("click", function () {
-            hireDialog.close();
-        });
+        const hireButton =
+            document.getElementById("hireButton");
 
+        const hireDialog =
+            document.getElementById("hireDialog");
 
-        // PERSONAL CANVAS LOGO
-        const logoCanvas = document.getElementById("logo");
-
-        if (logoCanvas && logoCanvas.getContext) {
-
-            const logoContext = logoCanvas.getContext("2d");
-
-            logoContext.fillStyle = "blue";
-            logoContext.fillRect(10, 10, 100, 100);
-
-            logoContext.beginPath();
-            logoContext.arc(60, 60, 40, 0, Math.PI * 2);
-            logoContext.fillStyle = "white";
-            logoContext.fill();
-
-            logoContext.fillStyle = "blue";
-            logoContext.font = "bold 20px Arial";
-            logoContext.textAlign = "center";
-            logoContext.textBaseline = "middle";
-            logoContext.fillText("HBT", 60, 60);
-
-        }
+        const closeDialog =
+            document.getElementById("closeDialog");
 
 
-        // SKILLS BAR CHART
-        const chartCanvas = document.getElementById("skillsChart");
+        if (hireButton && hireDialog) {
 
-        if (chartCanvas && chartCanvas.getContext) {
+            hireButton.addEventListener("click", function () {
 
-            const chartContext = chartCanvas.getContext("2d");
-
-            const skills = [
-                { name: "HTML", value: 60 },
-                { name: "C++", value: 60 },
-                { name: "Python", value: 50 },
-                { name: "JavaScript", value: 20 }
-            ];
-
-            const chartHeight = 100;
-            const barWidth = 40;
-            const gap = 25;
-            const startX = 20;
-            const baseY = 110;
-
-            chartContext.font = "bold 12px Arial";
-            chartContext.textAlign = "center";
-            chartContext.fillStyle = "black";
-            chartContext.fillText("Programming Skills", 150, 15);
-
-            chartContext.beginPath();
-            chartContext.moveTo(10, baseY);
-            chartContext.lineTo(290, baseY);
-            chartContext.strokeStyle = "black";
-            chartContext.stroke();
-
-            skills.forEach(function (skill, index) {
-
-                const x = startX + index * (barWidth + gap);
-                const height = (skill.value / 100) * chartHeight;
-                const y = baseY - height;
-
-                chartContext.fillStyle = "blue";
-                chartContext.fillRect(x, y, barWidth, height);
-
-                chartContext.fillStyle = "black";
-                chartContext.font = "10px Arial";
-                chartContext.textAlign = "center";
-
-                chartContext.fillText(
-                    skill.value + "%",
-                    x + barWidth / 2,
-                    y - 5
-                );
-
-                chartContext.fillText(
-                    skill.name,
-                    x + barWidth / 2,
-                    baseY + 15
-                );
+                hireDialog.showModal();
 
             });
 
         }
 
+
+        if (closeDialog && hireDialog) {
+
+            closeDialog.addEventListener("click", function () {
+
+                hireDialog.close();
+
+            });
+
+        }
+
+
+        // Close dialog when clicking outside the dialog box.
+
+        if (hireDialog) {
+
+            hireDialog.addEventListener("click", function (event) {
+
+                const rect = hireDialog.getBoundingClientRect();
+
+                const clickedOutside =
+                    event.clientX < rect.left ||
+                    event.clientX > rect.right ||
+                    event.clientY < rect.top ||
+                    event.clientY > rect.bottom;
+
+                if (clickedOutside) {
+
+                    hireDialog.close();
+
+                }
+
+            });
+
+        }
+
+
+
+        /* =====================================
+           B. CURRENT YEAR
+        ====================================== */
+
+        const currentYear =
+            document.getElementById("currentYear");
+
+
+        if (currentYear) {
+
+            currentYear.textContent =
+                new Date().getFullYear();
+
+        }
+
+
+
+        /* =====================================
+           C. CANVAS LOGO
+        ====================================== */
+
+        const logoCanvas =
+            document.getElementById("logo");
+
+
+        if (logoCanvas) {
+
+            const logoContext =
+                logoCanvas.getContext("2d");
+
+
+            if (logoContext) {
+
+                const centerX = 60;
+
+                const centerY = 60;
+
+
+                // Draw outer circle.
+
+                logoContext.beginPath();
+
+                logoContext.arc(
+                    centerX,
+                    centerY,
+                    48,
+                    0,
+                    Math.PI * 2
+                );
+
+                logoContext.fillStyle = "#2563eb";
+
+                logoContext.fill();
+
+
+                // Draw inner circle.
+
+                logoContext.beginPath();
+
+                logoContext.arc(
+                    centerX,
+                    centerY,
+                    39,
+                    0,
+                    Math.PI * 2
+                );
+
+                logoContext.fillStyle = "#101827";
+
+                logoContext.fill();
+
+
+                // Draw initials.
+
+                logoContext.fillStyle = "#ffffff";
+
+                logoContext.font = "bold 28px Poppins";
+
+                logoContext.textAlign = "center";
+
+                logoContext.textBaseline = "middle";
+
+                logoContext.fillText(
+                    "HT",
+                    centerX,
+                    centerY
+                );
+
+
+                // Draw decorative circle.
+
+                logoContext.beginPath();
+
+                logoContext.arc(
+                    centerX,
+                    centerY,
+                    53,
+                    0,
+                    Math.PI * 2
+                );
+
+                logoContext.strokeStyle = "#60a5fa";
+
+                logoContext.lineWidth = 3;
+
+                logoContext.stroke();
+
+            }
+
+        }
+
+
+
+        /* =====================================
+           D. SKILLS CANVAS CHART
+        ====================================== */
+
+        const skillsCanvas =
+            document.getElementById("skillsChart");
+
+
+        if (skillsCanvas) {
+
+            const chartContext =
+                skillsCanvas.getContext("2d");
+
+
+            if (chartContext) {
+
+                const canvasWidth =
+                    skillsCanvas.width;
+
+                const canvasHeight =
+                    skillsCanvas.height;
+
+
+                // Clear the canvas.
+
+                chartContext.clearRect(
+                    0,
+                    0,
+                    canvasWidth,
+                    canvasHeight
+                );
+
+
+                // Chart data.
+
+                const chartData = [
+
+                    {
+                        label: "Java",
+                        value: 75
+                    },
+
+                    {
+                        label: "C++",
+                        value: 65
+                    },
+
+                    {
+                        label: "HTML",
+                        value: 80
+                    },
+
+                    {
+                        label: "CSS",
+                        value: 70
+                    }
+
+                ];
+
+
+                // Chart configuration.
+
+                const startX = 95;
+
+                const startY = 25;
+
+                const barHeight = 25;
+
+                const gap = 32;
+
+                const maxBarWidth = 280;
+
+
+                chartData.forEach(function (item, index) {
+
+                    const y =
+                        startY + index * gap;
+
+
+                    // Draw label.
+
+                    chartContext.fillStyle = "#64748b";
+
+                    chartContext.font = "14px Poppins";
+
+                    chartContext.textAlign = "right";
+
+                    chartContext.fillText(
+                        item.label,
+                        startX - 10,
+                        y + 18
+                    );
+
+
+                    // Draw background bar.
+
+                    chartContext.fillStyle = "#e2e8f0";
+
+                    chartContext.fillRect(
+                        startX,
+                        y,
+                        maxBarWidth,
+                        barHeight
+                    );
+
+
+                    // Draw progress bar.
+
+                    const barWidth =
+                        maxBarWidth * item.value / 100;
+
+
+                    chartContext.fillStyle = "#2563eb";
+
+                    chartContext.fillRect(
+                        startX,
+                        y,
+                        barWidth,
+                        barHeight
+                    );
+
+
+                    // Draw percentage.
+
+                    chartContext.fillStyle = "#64748b";
+
+                    chartContext.textAlign = "left";
+
+                    chartContext.fillText(
+                        item.value + "%",
+                        startX + maxBarWidth + 8,
+                        y + 18
+                    );
+
+                });
+
+
+            }
+
+        }
+
+
+
+        /* =====================================
+           E. NAVIGATION ACTIVE SECTION
+        ====================================== */
+
+        const navigationLinks =
+            document.querySelectorAll("nav a");
+
+
+        navigationLinks.forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                navigationLinks.forEach(function (item) {
+
+                    item.removeAttribute("aria-current");
+
+                });
+
+                link.setAttribute(
+                    "aria-current",
+                    "location"
+                );
+
+            });
+
+        });
+
+
+
+        /* =====================================
+           F. FORM VALIDATION
+        ====================================== */
+
+        const contactForm =
+            document.querySelector("#contact form");
+
+
+        if (contactForm) {
+
+            contactForm.addEventListener("submit", function (event) {
+
+                const name =
+                    document.getElementById("name").value.trim();
+
+                const email =
+                    document.getElementById("email").value.trim();
+
+                const message =
+                    document.getElementById("message").value.trim();
+
+
+                if (!name || !email || !message) {
+
+                    event.preventDefault();
+
+                    alert("Please complete all required fields.");
+
+                    return;
+
+                }
+
+            });
+
+        }
+
+
     </script>
 
+
 </body>
+
 </html>

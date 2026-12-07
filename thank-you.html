@@ -3,99 +3,696 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Thank you for contacting Hundaol Begna Telbaso.">
-    <meta name="keywords" content="Hundaol Begna Telbaso, contact, thank you, portfolio">
-    <meta name="author" content="Hundaol Begna Telbaso">
+    <!-- =========================================
+         1. DOCUMENT METADATA
+    ========================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Thank you for contacting Hundaol Begna Telbaso. Your message has been submitted.">
+
+    <meta name="author"
+          content="Hundaol Begna Telbaso">
+
+    <meta name="theme-color"
+          content="#101827">
 
     <title>Thank You | Hundaol Begna Telbaso</title>
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/jpeg" href="images/ICON.jpeg">
 
-    <!-- Google Font: Poppins -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
-        rel="stylesheet">
+    <!-- =========================================
+         2. EXTERNAL RESOURCES
+    ========================================== -->
 
-    <!-- External CSS -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="CSS/style.css">
+
+    <link rel="icon"
+          type="image/jpeg"
+          href="Images/ICON.jpeg">
+
+
+    <!-- =========================================
+         3. PAGE-SPECIFIC STYLES
+    ========================================== -->
+
+    <style>
+
+        /* General page layout */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        /* Header */
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 25px 5%;
+        }
+
+        header #logo {
+            width: 90px;
+            height: 90px;
+        }
+
+        header img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .hero-text {
+            flex: 1 1 250px;
+        }
+
+
+        /* Navigation */
+
+        body > nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        body > nav a {
+            padding: 13px 16px;
+            text-decoration: none;
+        }
+
+
+        /* Main content */
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px;
+        }
+
+
+        /* Thank-you container */
+
+        .thanks-container {
+            position: relative;
+            width: min(650px, 100%);
+            margin: 0 auto;
+            padding: 45px 35px;
+            border-radius: 16px;
+            text-align: center;
+            overflow: hidden;
+            animation: fadeUp 0.8s ease both;
+        }
+
+
+        /* Success icon */
+
+        .success-icon {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 42px;
+            font-weight: 700;
+        }
+
+
+        /* Text */
+
+        .thanks-container h1 {
+            margin-bottom: 15px;
+        }
+
+        .thanks-container p {
+            line-height: 1.8;
+        }
+
+
+        /* Buttons */
+
+        .thanks-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .thanks-actions a {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+
+        /* Additional information */
+
+        .next-steps {
+            margin-top: 35px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .next-steps h3 {
+            margin-top: 0;
+        }
+
+
+        /* Footer */
+
+        footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 22px 5%;
+            margin-top: auto;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+
+        /* Back-to-top */
+
+        .back-to-top {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 100;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 1.4rem;
+        }
+
+
+        /* Responsive design */
+
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text {
+                text-align: center;
+            }
+
+            body > nav {
+                position: relative;
+            }
+
+            .thanks-container {
+                padding: 30px 20px;
+            }
+
+            .thanks-actions {
+                flex-direction: column;
+            }
+
+            .thanks-actions a {
+                width: 100%;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+
+        }
+
+
+        /* Touch accessibility */
+
+        @media (pointer: coarse) {
+
+            button,
+            nav a,
+            .thanks-actions a {
+                min-height: 44px;
+            }
+
+        }
+
+
+        /* Reduced motion */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+        }
+
+    </style>
+
 </head>
 
-<body>
 
-    <!-- ================= HEADER ================= -->
-    <header id="top" class="hero">
+<body id="top">
 
-        <h1>Thank You!</h1>
 
-        <p class="hero-description">
-            Your message means a lot. Thank you for taking the time
-            to reach out and connect with me.
-        </p>
+    <!-- =========================================
+         4. HEADER
+    ========================================== -->
 
-        <nav class="main-navigation" aria-label="Thank-you page navigation">
-            <a href="index.html">Home</a>
-            <a href="projects.html">My Projects</a>
-            <a href="index.html#contact">Contact Me</a>
-        </nav>
+    <header>
+
+        <canvas id="logo"
+                width="120"
+                height="120"
+                aria-label="Hundaol portfolio logo">
+
+            Your browser does not support canvas.
+
+        </canvas>
+
+
+        <img src="Images/profile.JPG"
+             alt="Hundaol Begna Telbaso"
+             width="100"
+             height="100">
+
+
+        <div class="hero-text">
+
+            <p class="muted-text">
+                PERSONAL PORTFOLIO
+            </p>
+
+            <h1>Hundaol Begna Telbaso</h1>
+
+            <p>
+                Thank you for taking the time to connect with me.
+            </p>
+
+        </div>
 
     </header>
 
 
-    <!-- ================= MAIN CONTENT ================= -->
-    <main class="container">
 
-        <section class="content-section thank-you-section">
+    <!-- =========================================
+         5. NAVIGATION
+    ========================================== -->
 
-            <h2>Your Message Has Been Received!</h2>
+    <nav aria-label="Main navigation">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="projects.html">
+            Projects
+        </a>
+
+        <a href="index.html#about">
+            About Me
+        </a>
+
+        <a href="index.html#contact">
+            Contact
+        </a>
+
+    </nav>
+
+
+
+    <!-- =========================================
+         6. MAIN THANK-YOU CONTENT
+         Lab 22: Positioning and centering
+    ========================================== -->
+
+    <main>
+
+
+        <section class="thanks-container"
+                 aria-labelledby="thankYouHeading">
+
+
+            <!-- Success icon -->
+
+            <div class="success-icon"
+                 aria-hidden="true">
+
+                ✓
+
+            </div>
+
+
+            <!-- Main message -->
+
+            <h1 id="thankYouHeading">
+                Thank You!
+            </h1>
+
 
             <p>
-                Thank you for reaching out. I appreciate your interest
-                and will do my best to respond to your message within
-                two days.
+                Your message has been submitted through
+                the portfolio contact form.
             </p>
+
 
             <p>
-                I value every opportunity to connect, collaborate,
-                exchange ideas, and learn from others.
+                I appreciate your interest in connecting
+                with me. Thank you for taking the time
+                to reach out.
             </p>
+
 
             <p>
-                Feel free to explore my portfolio and discover more
-                about my academic interests, skills, and projects.
+                I look forward to meaningful conversations,
+                learning opportunities, and potential
+                collaborations.
             </p>
 
-            <a href="index.html" class="btn">
-                Back to Home
-            </a>
 
-            <a href="projects.html" class="btn">
-                Explore My Projects
-            </a>
+
+            <!-- Next steps -->
+
+            <div class="next-steps">
+
+                <h3>What's Next?</h3>
+
+                <ul>
+
+                    <li>
+                        You can return to the homepage
+                        to explore more about me.
+                    </li>
+
+                    <li>
+                        Visit the projects page to explore
+                        my programming and development work.
+                    </li>
+
+                    <li>
+                        For direct communication, you can
+                        also reach me through email.
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <!-- Navigation buttons -->
+
+            <div class="thanks-actions">
+
+                <a href="index.html"
+                   class="button">
+
+                    Return to Homepage
+
+                </a>
+
+
+                <a href="projects.html"
+                   class="button">
+
+                    Explore My Projects
+
+                </a>
+
+
+                <a href="mailto:hundaoltelbaso@gmail.com"
+                   class="button">
+
+                    Send an Email
+
+                </a>
+
+            </div>
+
+
+            <p class="muted-text">
+                Thank you for visiting my portfolio!
+            </p>
+
 
         </section>
+
 
     </main>
 
 
-    <!-- ================= FOOTER ================= -->
-    <footer class="site-footer">
 
-        <p>
-            &copy; 2026 Hundaol Begna Telbaso.
-            All rights reserved.
-        </p>
+    <!-- =========================================
+         7. FOOTER
+    ========================================== -->
 
-        <p>
-            <a href="index.html">Home</a> |
-            <a href="projects.html">Projects</a> |
-            <a href="index.html#contact">Contact</a>
-        </p>
+    <footer>
+
+        <div>
+
+            <p>
+                &copy; <span id="currentYear"></span>
+                Hundaol Begna Telbaso.
+            </p>
+
+            <p class="muted-text">
+                Personal Portfolio Website
+            </p>
+
+        </div>
+
+
+        <div class="contact-links">
+
+            <a href="mailto:hundaoltelbaso@gmail.com">
+                Email
+            </a>
+
+            <a href="https://github.com/HUNDEX-create"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                GitHub
+
+            </a>
+
+            <a href="https://www.linkedin.com/in/hundaol-begna-telbaso-0453063a9/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                LinkedIn
+
+            </a>
+
+        </div>
 
     </footer>
 
+
+
+    <!-- =========================================
+         8. BACK TO TOP
+    ========================================== -->
+
+    <a href="#top"
+       class="back-to-top"
+       aria-label="Back to top"
+       title="Back to top">
+
+        ↑
+
+    </a>
+
+
+
+    <!-- =========================================
+         9. JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+
+        /* =====================================
+           A. AUTOMATIC FOOTER YEAR
+        ====================================== */
+
+        const currentYear =
+            document.getElementById("currentYear");
+
+
+        if (currentYear) {
+
+            currentYear.textContent =
+                new Date().getFullYear();
+
+        }
+
+
+
+        /* =====================================
+           B. CANVAS LOGO
+        ====================================== */
+
+        const logoCanvas =
+            document.getElementById("logo");
+
+
+        if (logoCanvas) {
+
+            const context =
+                logoCanvas.getContext("2d");
+
+
+            if (context) {
+
+                const centerX = 60;
+
+                const centerY = 60;
+
+
+                // Outer circle
+
+                context.beginPath();
+
+                context.arc(
+                    centerX,
+                    centerY,
+                    48,
+                    0,
+                    Math.PI * 2
+                );
+
+                context.fillStyle = "#2563eb";
+
+                context.fill();
+
+
+                // Inner circle
+
+                context.beginPath();
+
+                context.arc(
+                    centerX,
+                    centerY,
+                    39,
+                    0,
+                    Math.PI * 2
+                );
+
+                context.fillStyle = "#101827";
+
+                context.fill();
+
+
+                // Initials
+
+                context.fillStyle = "#ffffff";
+
+                context.font = "bold 28px Poppins";
+
+                context.textAlign = "center";
+
+                context.textBaseline = "middle";
+
+                context.fillText(
+                    "HT",
+                    centerX,
+                    centerY
+                );
+
+
+                // Decorative border
+
+                context.beginPath();
+
+                context.arc(
+                    centerX,
+                    centerY,
+                    53,
+                    0,
+                    Math.PI * 2
+                );
+
+                context.strokeStyle = "#60a5fa";
+
+                context.lineWidth = 3;
+
+                context.stroke();
+
+            }
+
+        }
+
+
+
+        /* =====================================
+           C. CONFIRMATION PAGE LOG
+        ====================================== */
+
+        console.log(
+            "Thank-you page loaded successfully."
+        );
+
+
+    </script>
+
+
 </body>
+
 </html>
