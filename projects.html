@@ -4,443 +4,1844 @@
 
 <head>
 
+    <!-- =========================================
+         1. DOCUMENT METADATA
+    ========================================== -->
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="description"
-        content="Detailed information about the programming and software development projects of Hundaol Begna Telbaso."
-    >
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="keywords"
-        content="Hundaol, projects, programming, calculator, library management system"
-    >
+    <meta name="description"
+          content="Explore the programming, web development, and technology projects of Hundaol Begna Telbaso.">
 
-    <meta name="author" content="Hundaol Begna Telbaso">
+    <meta name="keywords"
+          content="Hundaol, projects, portfolio, programming, web development, software engineering">
+
+    <meta name="author"
+          content="Hundaol Begna Telbaso">
+
+    <meta name="theme-color"
+          content="#101827">
 
     <title>My Projects | Hundaol Begna Telbaso</title>
 
-    <!-- Favicon -->
-    <link rel="icon" href="images/ICON.jpeg" type="image/jpeg">
 
-    <!-- Google Font: Poppins -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
-        rel="stylesheet"
-    >
+    <!-- =========================================
+         2. EXTERNAL RESOURCES
+    ========================================== -->
 
-    <!-- LAB 15: External CSS -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="CSS/style.css">
+
+    <link rel="icon"
+          type="image/jpeg"
+          href="Images/ICON.jpeg">
+
+
+    <!-- =========================================
+         3. PAGE-SPECIFIC STYLES
+    ========================================== -->
+
+    <style>
+
+        /* General settings */
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        section {
+            scroll-margin-top: 100px;
+        }
+
+        .section-container {
+            width: min(1100px, 92%);
+            margin: 0 auto;
+        }
+
+        .section-padding {
+            padding: 65px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading p {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .muted-text {
+            opacity: 0.75;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+
+        /* Header */
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            padding: 35px 5%;
+        }
+
+        header #logo {
+            width: 100px;
+            height: 100px;
+        }
+
+        header img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .hero-text {
+            flex: 1 1 300px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+
+        /* Navigation */
+
+        body > nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        body > nav a {
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+
+
+        /* Project filtering controls */
+
+        .filter-controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0 35px;
+        }
+
+        .filter-button {
+            padding: 10px 18px;
+            border-radius: 7px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .filter-button[aria-pressed="true"] {
+            font-weight: 700;
+            outline: 2px solid currentColor;
+        }
+
+
+        /* Project grid */
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            position: relative;
+            min-width: 0;
+            padding: 24px;
+            border-radius: 12px;
+            overflow: auto;
+        }
+
+        .project-card h3 {
+            clear: both;
+        }
+
+        .project-card details {
+            clear: both;
+        }
+
+
+        /* Lab 21: Float and overflow */
+
+        .project-screenshot {
+            float: left;
+            width: 180px;
+            max-width: 45%;
+            height: auto;
+            margin: 0 18px 12px 0;
+            border-radius: 9px;
+            object-fit: cover;
+        }
+
+        .project-description {
+            overflow-wrap: anywhere;
+        }
+
+        .project-card pre {
+            max-height: 180px;
+            overflow: auto;
+            padding: 15px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .project-card details {
+            margin-top: 15px;
+        }
+
+        .project-card summary {
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+
+        /* Badges */
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .badge-new {
+            background: #16a34a;
+            color: white;
+        }
+
+        .badge-learning {
+            background: #2563eb;
+            color: white;
+        }
+
+
+        /* Project information */
+
+        .project-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .technology-tag {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+        }
+
+
+        /* Project table */
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 25px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+        }
+
+
+        /* Contact area */
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-links p {
+            overflow-wrap: anywhere;
+        }
+
+
+        /* Footer */
+
+        footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 25px 5%;
+        }
+
+
+        /* Back-to-top */
+
+        .back-to-top {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 100;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 1.4rem;
+        }
+
+
+        /* Responsive design */
+
+        @media (max-width: 900px) {
+
+            .project-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text {
+                text-align: center;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            body > nav {
+                position: relative;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-screenshot {
+                float: none;
+                display: block;
+                width: 100%;
+                max-width: 100%;
+                margin: 0 0 15px;
+            }
+
+            .section-padding {
+                padding: 40px 0;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+
+        }
+
+
+        /* Touch accessibility */
+
+        @media (pointer: coarse) {
+
+            button,
+            nav a {
+                min-height: 44px;
+            }
+
+        }
+
+
+        /* Reduced motion */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+        }
+
+    </style>
 
 </head>
 
 
 <body>
 
+
     <!-- =========================================
-         HEADER
+         4. HEADER
     ========================================== -->
-    <header id="top" class="hero">
 
-        <h1>My Projects</h1>
+    <header id="top">
 
-        <p class="hero-description">
-            A closer look at my programming and software development work.
-        </p>
+        <canvas id="logo"
+                width="120"
+                height="120"
+                aria-label="Hundaol portfolio logo">
+
+            Your browser does not support canvas.
+
+        </canvas>
 
 
-        <!-- NAVIGATION -->
-        <nav class="main-navigation" aria-label="Project page navigation">
+        <img src="Images/profile.JPG"
+             alt="Hundaol Begna Telbaso"
+             width="120"
+             height="120">
 
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="#calculator">Calculator Project</a></li>
-                <li><a href="#library">Library Management System</a></li>
-                <li><a href="#learning">What I Learned</a></li>
-                <li><a href="#project-media">Project Demonstration</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
 
-        </nav>
+        <div class="hero-text">
+
+            <p class="muted-text">
+                MY DEVELOPMENT WORK
+            </p>
+
+            <h1>Projects and Portfolio</h1>
+
+            <p>
+                Exploring ideas through programming,
+                creativity, and practical problem-solving.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="index.html"
+                   class="button">
+
+                    Back to Home
+
+                </a>
+
+                <a href="#all-projects"
+                   class="button">
+
+                    Explore Projects
+
+                </a>
+
+            </div>
+
+        </div>
 
     </header>
 
 
+
     <!-- =========================================
-         MAIN CONTENT
+         5. NAVIGATION
     ========================================== -->
-    <main class="container">
+
+    <nav aria-label="Project navigation">
+
+        <a href="index.html">Home</a>
+
+        <a href="#all-projects">Projects</a>
+
+        <a href="#project-overview">Overview</a>
+
+        <a href="#development-process">Process</a>
+
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+
+
+    <!-- =========================================
+         6. MAIN CONTENT
+    ========================================== -->
+
+    <main>
+
 
         <!-- =====================================
              INTRODUCTION
         ====================================== -->
-        <section id="introduction" class="content-section">
 
-            <h2>Introduction</h2>
+        <section class="section-padding">
 
-            <p>
-                This page presents some of the projects I have worked on
-                while developing my programming and software engineering
-                skills.
-            </p>
+            <div class="section-container">
 
-            <p>
-                Each project has helped me practice logical thinking,
-                problem-solving, programming concepts, and the process
-                of developing software applications.
-            </p>
+                <div class="section-heading">
 
-        </section>
+                    <h2>Welcome to My Projects</h2>
 
+                    <p>
+                        This page presents projects and practical
+                        exercises that reflect my interest in
+                        programming, web development, and technology.
+                    </p>
 
-        <!-- =====================================
-             PROJECT 1: CALCULATOR
-        ====================================== -->
-        <article id="calculator" class="content-section card">
+                </div>
 
-            <h2>1. Calculator Application</h2>
 
-            <figure class="project-figure">
+                <article class="project-card">
 
-                <img
-                    src="images/calculator.png"
-                    alt="Screenshot of the calculator application"
-                    width="400"
-                    class="project-image"
-                >
+                    <h3>My Development Philosophy</h3>
 
-                <figcaption>
-                    Calculator application interface.
-                </figcaption>
+                    <p>
+                        I believe that practical projects are an
+                        important part of becoming a better developer.
+                        They provide opportunities to apply concepts,
+                        identify problems, and improve through practice.
+                    </p>
 
-            </figure>
+                    <p>
+                        My goal is to continue building useful,
+                        understandable, and maintainable software
+                        while strengthening my technical foundation.
+                    </p>
 
-
-            <h3>Project Description</h3>
-
-            <p>
-                The Calculator Application is a programming project
-                designed to perform basic mathematical calculations.
-                It provides a practical way to understand arithmetic
-                operations, user input, and program logic.
-            </p>
-
-
-            <h3>Project Objectives</h3>
-
-            <ul class="project-list">
-                <li>Practice programming fundamentals.</li>
-                <li>Understand arithmetic operations.</li>
-                <li>Work with user input and program output.</li>
-                <li>Improve logical thinking and problem-solving.</li>
-            </ul>
-
-
-            <!-- LAB 12: DETAILS AND SUMMARY -->
-            <details class="project-details">
-
-                <summary>How I Built It</summary>
-
-                <ol>
-
-                    <li>
-                        Identified the basic mathematical operations
-                        required by the calculator.
-                    </li>
-
-                    <li>
-                        Designed the program structure and user input.
-                    </li>
-
-                    <li>
-                        Implemented the arithmetic operations.
-                    </li>
-
-                    <li>
-                        Added the necessary conditions to handle
-                        different operations.
-                    </li>
-
-                    <li>
-                        Tested the program using different inputs
-                        and mathematical expressions.
-                    </li>
-
-                </ol>
-
-            </details>
-
-
-            <h3>Technologies and Concepts</h3>
-
-            <ul class="project-list">
-                <li>Programming fundamentals</li>
-                <li>Variables and data types</li>
-                <li>Conditional statements</li>
-                <li>Arithmetic operators</li>
-                <li>User input and output</li>
-            </ul>
-
-
-            <p>
-                <strong>Project year:</strong>
-                <time datetime="2024">2024</time>
-            </p>
-
-        </article>
-
-
-        <!-- =====================================
-             PROJECT 2: LIBRARY MANAGEMENT SYSTEM
-        ====================================== -->
-        <article id="library" class="content-section card">
-
-            <h2>2. Library Management System</h2>
-
-            <figure class="project-figure">
-
-                <img
-                    src="images/library.png"
-                    alt="Screenshot of the library management system"
-                    width="400"
-                    class="project-image"
-                >
-
-                <figcaption>
-                    Library management system interface.
-                </figcaption>
-
-            </figure>
-
-
-            <h3>Project Description</h3>
-
-            <p>
-                The Library Management System is a project focused on
-                organizing and managing library-related information.
-                It demonstrates how software can help manage records
-                and support common library operations.
-            </p>
-
-
-            <h3>Project Objectives</h3>
-
-            <ul class="project-list">
-                <li>Understand how information can be organized.</li>
-                <li>Practice programming logic and data management.</li>
-                <li>Explore common library operations.</li>
-                <li>Improve software design and problem-solving skills.</li>
-            </ul>
-
-
-            <!-- LAB 12: DETAILS AND SUMMARY -->
-            <details class="project-details">
-
-                <summary>How I Built It</summary>
-
-                <ol>
-
-                    <li>
-                        Identified the main requirements of a
-                        library management system.
-                    </li>
-
-                    <li>
-                        Organized the information that the system
-                        would need to manage.
-                    </li>
-
-                    <li>
-                        Designed the program structure around
-                        common library operations.
-                    </li>
-
-                    <li>
-                        Implemented the required functionality
-                        using programming concepts.
-                    </li>
-
-                    <li>
-                        Tested the system and reviewed its behavior.
-                    </li>
-
-                </ol>
-
-            </details>
-
-
-            <h3>Technologies and Concepts</h3>
-
-            <ul class="project-list">
-                <li>Programming fundamentals</li>
-                <li>Data organization</li>
-                <li>Information management</li>
-                <li>Problem-solving</li>
-                <li>Software development principles</li>
-            </ul>
-
-
-            <p>
-                <strong>Project year:</strong>
-                <time datetime="2025">2025</time>
-            </p>
-
-        </article>
-
-
-        <!-- =====================================
-             PROJECT DEVELOPMENT
-        ====================================== -->
-        <section id="learning" class="content-section">
-
-            <h2>What I Learned from These Projects</h2>
-
-            <p>
-                Working on programming projects has helped me understand
-                that software development involves more than writing
-                code. It requires planning, logical thinking, testing,
-                debugging, and continuous improvement.
-            </p>
-
-            <ul class="project-list">
-                <li>Breaking large problems into smaller tasks.</li>
-                <li>Writing organized and understandable code.</li>
-                <li>Testing programs with different inputs.</li>
-                <li>Identifying and correcting programming errors.</li>
-                <li>Learning new technologies through practice.</li>
-            </ul>
-
-        </section>
-
-
-        <!-- =====================================
-             MULTIMEDIA - LAB 11
-        ====================================== -->
-        <section id="project-media" class="content-section">
-
-            <h2>Project Demonstration</h2>
-
-            <p>
-                A video demonstration of my project will be added
-                when the required multimedia files are available.
-            </p>
-
-            <!--
-                LAB 11:
-                Add the instructor-provided video files and poster
-                image when the media starter pack is available.
-            -->
-
-            <div class="video-container">
-
-                <video
-                    controls
-                    width="500"
-                    poster="media/project-demo-poster.jpg"
-                >
-
-                    <source
-                        src="media/project-demo.mp4"
-                        type="video/mp4"
-                    >
-
-                    <source
-                        src="media/project-demo.webm"
-                        type="video/webm"
-                    >
-
-                    <track
-                        src="media/project-demo.vtt"
-                        kind="captions"
-                        srclang="en"
-                        label="English"
-                        default
-                    >
-
-                    Your browser does not support the video element.
-
-                </video>
+                </article>
 
             </div>
 
         </section>
 
 
+
         <!-- =====================================
-             CONTACT
+             ALL PROJECTS
+             Lab 21: Float and overflow
+             Lab 22: Position and z-index
+             Lab 24: CSS Grid
         ====================================== -->
-        <section id="contact" class="content-section contact-section">
 
-            <h2>Contact Me</h2>
+        <section id="all-projects"
+                 class="section-padding">
 
-            <p>
-                If you would like to discuss my projects,
-                programming, or possible collaboration, feel free
-                to contact me.
-            </p>
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <h2>My Projects</h2>
+
+                    <p>
+                        Browse the projects below.
+                        Use the filters to explore different categories.
+                    </p>
+
+                </div>
 
 
-            <address class="contact-information">
 
-                <p>
-                    Email:
-                    <a href="mailto:hundebegna@gmail.com">
-                        hundebegna@gmail.com
-                    </a>
+                <!-- Project filter controls -->
+
+                <div class="filter-controls"
+                     aria-label="Filter projects">
+
+                    <button type="button"
+                            class="filter-button"
+                            data-filter="all"
+                            aria-pressed="true">
+
+                        All Projects
+
+                    </button>
+
+
+                    <button type="button"
+                            class="filter-button"
+                            data-filter="web"
+                            aria-pressed="false">
+
+                        Web Development
+
+                    </button>
+
+
+                    <button type="button"
+                            class="filter-button"
+                            data-filter="programming"
+                            aria-pressed="false">
+
+                        Programming
+
+                    </button>
+
+
+                    <button type="button"
+                            class="filter-button"
+                            data-filter="learning"
+                            aria-pressed="false">
+
+                        Learning Projects
+
+                    </button>
+
+                </div>
+
+
+
+                <div class="project-grid"
+                     id="projectGrid">
+
+
+                    <!-- =================================
+                         PROJECT 1: CALCULATOR
+                    ================================== -->
+
+                    <article class="project-card"
+                             data-category="web programming">
+
+                        <span class="badge badge-learning">
+                            Learning
+                        </span>
+
+
+                        <img src="Images/calculator.png"
+                             alt="Calculator application screenshot"
+                             class="project-screenshot"
+                             loading="lazy">
+
+
+                        <h3>Calculator Application</h3>
+
+
+                        <p class="project-description">
+
+                            A calculator application designed to
+                            perform basic arithmetic operations.
+
+                            The project demonstrates how user input,
+                            application logic, and interface design
+                            can work together.
+
+                        </p>
+
+
+                        <div class="project-meta">
+
+                            <span class="technology-tag">
+                                HTML
+                            </span>
+
+                            <span class="technology-tag">
+                                CSS
+                            </span>
+
+                            <span class="technology-tag">
+                                JavaScript
+                            </span>
+
+                        </div>
+
+
+                        <details>
+
+                            <summary>
+                                More about this project
+                            </summary>
+
+                            <p>
+                                The main learning objectives include
+                                designing an interface, handling
+                                user input, and organizing
+                                calculations in JavaScript.
+                            </p>
+
+                        </details>
+
+
+                        <p>
+                            <a href="index.html#contact">
+                                Discuss this project
+                            </a>
+                        </p>
+
+                    </article>
+
+
+
+                    <!-- =================================
+                         PROJECT 2: LIBRARY SYSTEM
+                    ================================== -->
+
+                    <article class="project-card"
+                             data-category="programming learning">
+
+                        <span class="badge badge-new">
+                            New
+                        </span>
+
+
+                        <img src="Images/library.png"
+                             alt="Library management system screenshot"
+                             class="project-screenshot"
+                             loading="lazy">
+
+
+                        <h3>Library Management System</h3>
+
+
+                        <p class="project-description">
+
+                            A project focused on organizing
+                            library information and managing
+                            book-related records.
+
+                            It provides an opportunity to explore
+                            how software can help organize information.
+
+                        </p>
+
+
+                        <div class="project-meta">
+
+                            <span class="technology-tag">
+                                Programming
+                            </span>
+
+                            <span class="technology-tag">
+                                Data Management
+                            </span>
+
+                        </div>
+
+
+                        <details>
+
+                            <summary>
+                                More about this project
+                            </summary>
+
+                            <p>
+                                Important concepts associated with
+                                this project include data organization,
+                                record management, and structured
+                                program design.
+                            </p>
+
+                        </details>
+
+
+                        <p>
+                            <a href="index.html#contact">
+                                Discuss this project
+                            </a>
+                        </p>
+
+                    </article>
+
+
+
+                    <!-- =================================
+                         PROJECT 3: PORTFOLIO WEBSITE
+                    ================================== -->
+
+                    <article class="project-card"
+                             data-category="web learning">
+
+                        <span class="badge badge-learning">
+                            Learning
+                        </span>
+
+
+                        <img src="Images/banner.png"
+                             alt="Personal portfolio website banner"
+                             class="project-screenshot"
+                             loading="lazy">
+
+
+                        <h3>Personal Portfolio Website</h3>
+
+
+                        <p class="project-description">
+
+                            A responsive personal portfolio
+                            that presents information about
+                            my interests, skills, projects,
+                            and contact details.
+
+                        </p>
+
+
+                        <div class="project-meta">
+
+                            <span class="technology-tag">
+                                HTML5
+                            </span>
+
+                            <span class="technology-tag">
+                                CSS3
+                            </span>
+
+                            <span class="technology-tag">
+                                JavaScript
+                            </span>
+
+                        </div>
+
+
+                        <details>
+
+                            <summary>
+                                More about this project
+                            </summary>
+
+                            <p>
+                                This project explores semantic HTML,
+                                responsive design, CSS layouts,
+                                animations, and JavaScript interaction.
+                            </p>
+
+                        </details>
+
+
+                        <p>
+                            <a href="index.html">
+                                Visit the portfolio homepage
+                            </a>
+                        </p>
+
+                    </article>
+
+
+
+                    <!-- =================================
+                         PROJECT 4: DATA STRUCTURES
+                    ================================== -->
+
+                    <article class="project-card"
+                             data-category="programming learning">
+
+                        <span class="badge badge-learning">
+                            Learning
+                        </span>
+
+
+                        <h3>Data Structures Practice</h3>
+
+
+                        <p class="project-description">
+
+                            Programming exercises involving
+                            data structures and fundamental
+                            problem-solving techniques.
+
+                        </p>
+
+
+                        <div class="project-meta">
+
+                            <span class="technology-tag">
+                                C++
+                            </span>
+
+                            <span class="technology-tag">
+                                Algorithms
+                            </span>
+
+                        </div>
+
+
+                        <details>
+
+                            <summary>
+                                Concepts explored
+                            </summary>
+
+                            <ul>
+
+                                <li>Linked lists</li>
+
+                                <li>Doubly linked lists</li>
+
+                                <li>Insertion operations</li>
+
+                                <li>Searching operations</li>
+
+                                <li>Traversal operations</li>
+
+                            </ul>
+
+                        </details>
+
+
+                    </article>
+
+
+
+                    <!-- =================================
+                         PROJECT 5: JAVA PROGRAMMING
+                    ================================== -->
+
+                    <article class="project-card"
+                             data-category="programming learning">
+
+                        <span class="badge badge-learning">
+                            Learning
+                        </span>
+
+
+                        <h3>Java Programming Exercises</h3>
+
+
+                        <p class="project-description">
+
+                            Practical exercises for strengthening
+                            programming fundamentals and
+                            object-oriented programming concepts.
+
+                        </p>
+
+
+                        <div class="project-meta">
+
+                            <span class="technology-tag">
+                                Java
+                            </span>
+
+                            <span class="technology-tag">
+                                OOP
+                            </span>
+
+                        </div>
+
+
+                        <details>
+
+                            <summary>
+                                Concepts explored
+                            </summary>
+
+                            <ul>
+
+                                <li>Classes and objects</li>
+
+                                <li>Methods</li>
+
+                                <li>Encapsulation</li>
+
+                                <li>Inheritance</li>
+
+                                <li>Polymorphism</li>
+
+                            </ul>
+
+                        </details>
+
+
+                    </article>
+
+
+
+                    <!-- =================================
+                         PROJECT 6: COMPUTER ARCHITECTURE
+                    ================================== -->
+
+                    <article class="project-card"
+                             data-category="learning">
+
+                        <span class="badge badge-learning">
+                            Learning
+                        </span>
+
+
+                        <h3>Computer Architecture Studies</h3>
+
+
+                        <p class="project-description">
+
+                            Learning activities focused on
+                            understanding computer organization,
+                            processor operations, memory systems,
+                            and cache architecture.
+
+                        </p>
+
+
+                        <div class="project-meta">
+
+                            <span class="technology-tag">
+                                Computer Architecture
+                            </span>
+
+                            <span class="technology-tag">
+                                Digital Systems
+                            </span>
+
+                        </div>
+
+
+                        <details>
+
+                            <summary>
+                                Topics explored
+                            </summary>
+
+                            <ul>
+
+                                <li>CPU organization</li>
+
+                                <li>Instruction execution</li>
+
+                                <li>Memory hierarchy</li>
+
+                                <li>Cache mapping</li>
+
+                                <li>Addressing concepts</li>
+
+                            </ul>
+
+                        </details>
+
+
+                    </article>
+
+
+                </div>
+
+
+                <p id="filterStatus"
+                   class="text-center muted-text"
+                   aria-live="polite">
+
+                    Showing all projects.
+
                 </p>
 
-                <p>
-                    GitHub:
-                    <a
-                        href="https://github.com/HUNDEX-create"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        HUNDEX-create
-                    </a>
-                </p>
-
-                <p>
-                    LinkedIn:
-                    <a
-                        href="https://www.linkedin.com/in/hundaol-begna-telbaso-0453063a9/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        My LinkedIn Profile
-                    </a>
-                </p>
-
-            </address>
+            </div>
 
         </section>
+
+
+
+        <!-- =====================================
+             PROJECT OVERVIEW
+        ====================================== -->
+
+        <section id="project-overview"
+                 class="section-padding">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <h2>Project Overview</h2>
+
+                    <p>
+                        A summary of the main areas represented
+                        in this portfolio.
+                    </p>
+
+                </div>
+
+
+                <article class="project-card">
+
+                    <h3>Project Categories</h3>
+
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Category</th>
+
+                                    <th>Examples</th>
+
+                                    <th>Main Focus</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                <tr>
+
+                                    <td>Web Development</td>
+
+                                    <td>Portfolio and Calculator</td>
+
+                                    <td>HTML, CSS, JavaScript</td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td>Programming</td>
+
+                                    <td>Data Structures and Java</td>
+
+                                    <td>Logic and algorithms</td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td>Learning Projects</td>
+
+                                    <td>Computer Architecture</td>
+
+                                    <td>Technical understanding</td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td>Information Systems</td>
+
+                                    <td>Library Management</td>
+
+                                    <td>Data organization</td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             DEVELOPMENT PROCESS
+        ====================================== -->
+
+        <section id="development-process"
+                 class="section-padding">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <h2>My Development Process</h2>
+
+                    <p>
+                        A structured approach to building
+                        and improving projects.
+                    </p>
+
+                </div>
+
+
+                <article class="project-card">
+
+                    <h3>How I Approach a Project</h3>
+
+
+                    <ol>
+
+                        <li>
+
+                            <strong>Understand the Problem</strong>
+
+                            <p>
+                                Identify the purpose and requirements
+                                of the project.
+                            </p>
+
+                        </li>
+
+
+                        <li>
+
+                            <strong>Plan the Solution</strong>
+
+                            <p>
+                                Break the project into manageable
+                                components and organize the work.
+                            </p>
+
+                        </li>
+
+
+                        <li>
+
+                            <strong>Design the Interface</strong>
+
+                            <p>
+                                Consider usability, structure,
+                                accessibility, and responsive behavior.
+                            </p>
+
+                        </li>
+
+
+                        <li>
+
+                            <strong>Implement the Solution</strong>
+
+                            <p>
+                                Write code and apply relevant
+                                programming concepts.
+                            </p>
+
+                        </li>
+
+
+                        <li>
+
+                            <strong>Test and Debug</strong>
+
+                            <p>
+                                Identify errors, test functionality,
+                                and improve the implementation.
+                            </p>
+
+                        </li>
+
+
+                        <li>
+
+                            <strong>Maintain and Improve</strong>
+
+                            <p>
+                                Review the result and identify
+                                opportunities for future improvements.
+                            </p>
+
+                        </li>
+
+                    </ol>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             CODE EXAMPLE
+             Lab 21: Overflow
+        ====================================== -->
+
+        <section class="section-padding">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <h2>Code and Learning</h2>
+
+                    <p>
+                        Programming requires both theoretical
+                        understanding and practical implementation.
+                    </p>
+
+                </div>
+
+
+                <article class="project-card">
+
+                    <h3>Example: A Simple JavaScript Function</h3>
+
+                    <p>
+                        The following example demonstrates
+                        a simple function that adds two numbers.
+                    </p>
+
+
+                    <pre><code>function addNumbers(a, b) {
+
+    const result = a + b;
+
+    return result;
+
+}
+
+console.log(addNumbers(10, 20));</code></pre>
+
+
+                    <p class="muted-text">
+                        The code area has a maximum height and
+                        can scroll when its content exceeds
+                        the available space.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             FUTURE GOALS
+        ====================================== -->
+
+        <section class="section-padding">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <h2>Future Development Goals</h2>
+
+                    <p>
+                        Areas I intend to explore through
+                        further study and practical projects.
+                    </p>
+
+                </div>
+
+
+                <article class="project-card">
+
+                    <ul>
+
+                        <li>Develop more advanced web applications.</li>
+
+                        <li>Strengthen my software engineering skills.</li>
+
+                        <li>Build projects involving databases.</li>
+
+                        <li>Explore artificial intelligence applications.</li>
+
+                        <li>Study embedded systems and electronics.</li>
+
+                        <li>Develop projects that solve practical problems.</li>
+
+                    </ul>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             CONTACT SECTION
+        ====================================== -->
+
+        <section id="contact"
+                 class="section-padding">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <h2>Let's Connect</h2>
+
+                    <p>
+                        Interested in discussing technology,
+                        programming, or possible collaboration?
+                        Feel free to reach out.
+                    </p>
+
+                </div>
+
+
+                <article class="project-card">
+
+                    <div class="contact-links">
+
+                        <p>
+
+                            <strong>Email:</strong>
+
+                            <a href="mailto:hundaoltelbaso@gmail.com">
+
+                                hundaoltelbaso@gmail.com
+
+                            </a>
+
+                        </p>
+
+
+                        <p>
+
+                            <strong>GitHub:</strong>
+
+                            <a href="https://github.com/HUNDEX-create"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                HUNDEX-create
+
+                            </a>
+
+                        </p>
+
+
+                        <p>
+
+                            <strong>LinkedIn:</strong>
+
+                            <a href="https://www.linkedin.com/in/hundaol-begna-telbaso-0453063a9/"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                My LinkedIn Profile
+
+                            </a>
+
+                        </p>
+
+                    </div>
+
+
+                    <p>
+
+                        <a href="index.html#contact"
+                           class="button">
+
+                            Contact Me
+
+                        </a>
+
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
 
     </main>
 
 
+
     <!-- =========================================
-         FOOTER
+         7. FOOTER
     ========================================== -->
-    <footer class="site-footer">
 
-        <p>
-            &copy; 2026 Hundaol Begna Telbaso.
-            All rights reserved.
-        </p>
+    <footer>
 
-        <p>
-            Last updated:
-            <time datetime="2026-11-05">5 November 2026</time>
-        </p>
+        <div>
 
-        <p>
-            <a href="index.html">Back to Home</a>
-            |
-            <a href="#top">Back to Top</a>
-        </p>
+            <p>
+                &copy; <span id="currentYear"></span>
+                Hundaol Begna Telbaso.
+            </p>
+
+            <p class="muted-text">
+                Personal Portfolio | Projects
+            </p>
+
+        </div>
+
+
+        <div class="contact-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="mailto:hundaoltelbaso@gmail.com">
+                Email
+            </a>
+
+            <a href="https://github.com/HUNDEX-create"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                GitHub
+
+            </a>
+
+        </div>
 
     </footer>
+
+
+
+    <!-- =========================================
+         8. BACK TO TOP
+    ========================================== -->
+
+    <a href="#top"
+       class="back-to-top"
+       aria-label="Back to top"
+       title="Back to top">
+
+        ↑
+
+    </a>
+
+
+
+    <!-- =========================================
+         9. JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+
+        /* =====================================
+           A. AUTOMATIC FOOTER YEAR
+        ====================================== */
+
+        const currentYear =
+            document.getElementById("currentYear");
+
+
+        if (currentYear) {
+
+            currentYear.textContent =
+                new Date().getFullYear();
+
+        }
+
+
+
+        /* =====================================
+           B. CANVAS LOGO
+        ====================================== */
+
+        const logoCanvas =
+            document.getElementById("logo");
+
+
+        if (logoCanvas) {
+
+            const context =
+                logoCanvas.getContext("2d");
+
+
+            if (context) {
+
+                const centerX = 60;
+
+                const centerY = 60;
+
+
+                // Outer circle
+
+                context.beginPath();
+
+                context.arc(
+                    centerX,
+                    centerY,
+                    48,
+                    0,
+                    Math.PI * 2
+                );
+
+                context.fillStyle = "#2563eb";
+
+                context.fill();
+
+
+                // Inner circle
+
+                context.beginPath();
+
+                context.arc(
+                    centerX,
+                    centerY,
+                    39,
+                    0,
+                    Math.PI * 2
+                );
+
+                context.fillStyle = "#101827";
+
+                context.fill();
+
+
+                // Initials
+
+                context.fillStyle = "#ffffff";
+
+                context.font = "bold 28px Poppins";
+
+                context.textAlign = "center";
+
+                context.textBaseline = "middle";
+
+                context.fillText(
+                    "HT",
+                    centerX,
+                    centerY
+                );
+
+
+                // Outer decorative border
+
+                context.beginPath();
+
+                context.arc(
+                    centerX,
+                    centerY,
+                    53,
+                    0,
+                    Math.PI * 2
+                );
+
+                context.strokeStyle = "#60a5fa";
+
+                context.lineWidth = 3;
+
+                context.stroke();
+
+            }
+
+        }
+
+
+
+        /* =====================================
+           C. PROJECT FILTERING
+        ====================================== */
+
+        const filterButtons =
+            document.querySelectorAll(".filter-button");
+
+
+        const projectCards =
+            document.querySelectorAll(".project-card[data-category]");
+
+
+        const filterStatus =
+            document.getElementById("filterStatus");
+
+
+        filterButtons.forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                const selectedFilter =
+                    button.dataset.filter;
+
+
+                let visibleCount = 0;
+
+
+                // Update button states.
+
+                filterButtons.forEach(function (item) {
+
+                    item.setAttribute(
+                        "aria-pressed",
+                        "false"
+                    );
+
+                });
+
+
+                button.setAttribute(
+                    "aria-pressed",
+                    "true"
+                );
+
+
+                // Filter project cards.
+
+                projectCards.forEach(function (card) {
+
+                    const categories =
+                        card.dataset.category.split(" ");
+
+
+                    const shouldDisplay =
+                        selectedFilter === "all" ||
+                        categories.includes(selectedFilter);
+
+
+                    if (shouldDisplay) {
+
+                        card.hidden = false;
+
+                        visibleCount++;
+
+                    } else {
+
+                        card.hidden = true;
+
+                    }
+
+                });
+
+
+                // Update the status message.
+
+                if (filterStatus) {
+
+                    if (selectedFilter === "all") {
+
+                        filterStatus.textContent =
+                            "Showing all projects.";
+
+                    } else {
+
+                        filterStatus.textContent =
+                            "Showing " + visibleCount +
+                            " matching project(s).";
+
+                    }
+
+                }
+
+            });
+
+        });
+
+
+
+        /* =====================================
+           D. PREVENT EMPTY FILTER RESULTS
+        ====================================== */
+
+        const projectGrid =
+            document.getElementById("projectGrid");
+
+
+        if (projectGrid && filterStatus) {
+
+            const totalProjects =
+                projectCards.length;
+
+
+            if (totalProjects === 0) {
+
+                filterStatus.textContent =
+                    "No projects are currently available.";
+
+            }
+
+        }
+
+
+
+        /* =====================================
+           E. PROJECT DETAILS
+        ====================================== */
+
+        const projectDetails =
+            document.querySelectorAll(".project-card details");
+
+
+        projectDetails.forEach(function (details) {
+
+            details.addEventListener("toggle", function () {
+
+                if (details.open) {
+
+                    console.log(
+                        "Project information expanded."
+                    );
+
+                }
+
+            });
+
+        });
+
+
+
+        /* =====================================
+           F. NAVIGATION ACCESSIBILITY
+        ====================================== */
+
+        const navigationLinks =
+            document.querySelectorAll("nav a");
+
+
+        navigationLinks.forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                navigationLinks.forEach(function (item) {
+
+                    item.removeAttribute("aria-current");
+
+                });
+
+
+                link.setAttribute(
+                    "aria-current",
+                    "location"
+                );
+
+            });
+
+        });
+
+
+    </script>
+
 
 </body>
 
