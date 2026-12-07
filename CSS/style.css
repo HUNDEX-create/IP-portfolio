@@ -1,0 +1,982 @@
+
+/* =========================================================
+   HUNDAOL BEGNA TELBASO — PERSONAL PORTFOLIO
+   CHAPTER 3: CSS STYLING — LABS 15–20
+   ========================================================= */
+
+
+/* =========================================================
+   LAB 15 — EXTERNAL CSS, RESET AND CASCADE
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #173b67;
+    --secondary-color: #2878b5;
+    --accent-color: #f0a500;
+    --background-color: #f4f7fb;
+    --surface-color: #ffffff;
+    --text-color: #263238;
+    --muted-color: #64748b;
+    --border-color: #dce4ed;
+    --dark-color: #10243a;
+
+    --small-radius: 6px;
+    --medium-radius: 12px;
+    --large-radius: 18px;
+
+    --small-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    --large-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+
+    --transition: all 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   LAB 16 — COLORS, UNITS AND TYPOGRAPHY
+   ========================================================= */
+
+/* HEX, RGB, RGBA and HSL color examples */
+
+.color-examples {
+    color: #173b67;
+    border-color: rgb(40, 120, 181);
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.accent-text {
+    color: hsl(41, 100%, 47%);
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--primary-color);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+h2 {
+    font-size: 1.8rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+h4 {
+    font-size: 1.05rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+strong {
+    color: var(--primary-color);
+}
+
+small {
+    color: var(--muted-color);
+}
+
+a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--accent-color);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   LAB 17 — SELECTORS, CLASSES, IDs AND SPECIFICITY
+   ========================================================= */
+
+#top {
+    text-align: center;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: 0 auto;
+}
+
+header h1 {
+    letter-spacing: 0.5px;
+}
+
+.main-navigation > a {
+    display: inline-block;
+}
+
+h2 + p {
+    margin-top: 0.25rem;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+
+/* =========================================================
+   HERO HEADER
+   ========================================================= */
+
+.hero {
+    color: white;
+    text-align: center;
+    padding: 2rem 1.5rem 3.5rem;
+
+    background-color: var(--primary-color);
+
+    background-image:
+        linear-gradient(
+            135deg,
+            rgba(16, 36, 58, 0.94),
+            rgba(40, 120, 181, 0.88)
+        ),
+        url("../images/pattern.png");
+
+    background-position: center;
+    background-repeat: repeat;
+    background-size: auto, 220px;
+}
+
+.hero h1 {
+    color: white;
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin: 1rem 0;
+}
+
+.hero p {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.hero-description {
+    max-width: 750px;
+    margin: 0 auto 1.5rem;
+}
+
+.tagline {
+    color: var(--accent-color);
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   NEW TWO-SIDED TOP NAVIGATION
+   HIRE ME LEFT — NAVIGATION RIGHT
+   ========================================================= */
+
+.top-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    width: 100%;
+    margin-bottom: 2.5rem;
+}
+
+.top-left {
+    flex-shrink: 0;
+}
+
+.top-left .btn {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.top-navigation .main-navigation {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+.top-navigation .main-navigation a {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.82rem;
+}
+
+
+/* =========================================================
+   PROFILE IMAGE AND FIGURE
+   ========================================================= */
+
+.profile-figure {
+    margin: 1.5rem auto;
+}
+
+.profile-image {
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: var(--large-shadow);
+}
+
+
+/* =========================================================
+   NAVIGATION LINKS
+   ========================================================= */
+
+.main-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.5rem;
+}
+
+.main-navigation a {
+    display: inline-block;
+    color: white;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 0.65rem 1rem;
+    border-radius: var(--small-radius);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.main-navigation a:hover,
+.main-navigation a:focus-visible {
+    color: var(--dark-color);
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.btn {
+    display: inline-block;
+    border: none;
+    border-radius: var(--small-radius);
+    padding: 0.75rem 1.4rem;
+    margin: 0.4rem;
+
+    background-image: linear-gradient(
+        135deg,
+        var(--accent-color),
+        #ffbf3f
+    );
+
+    color: var(--dark-color);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn:hover {
+    color: white;
+
+    background-image: linear-gradient(
+        135deg,
+        var(--secondary-color),
+        var(--primary-color)
+    );
+
+    transform: translateY(-3px);
+    box-shadow: var(--small-shadow);
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+.secondary-btn {
+    background: #e2e8f0;
+    color: var(--dark-color);
+}
+
+.secondary-btn:hover {
+    background: #cbd5e1;
+    color: var(--dark-color);
+}
+
+
+/* =========================================================
+   MAIN CONTENT AND SECTIONS
+   ========================================================= */
+
+main {
+    padding: 2rem 0;
+}
+
+main.container {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.content-section {
+    background-color: var(--surface-color);
+    margin: 1.8rem auto;
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--medium-radius);
+    box-shadow: var(--small-shadow);
+}
+
+.content-section h2 {
+    padding-bottom: 0.6rem;
+    border-bottom: 3px solid var(--accent-color);
+}
+
+.content-section h3 {
+    margin-top: 1.2rem;
+}
+
+.content-section ul,
+.content-section ol {
+    padding-left: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.content-section li {
+    margin-bottom: 0.45rem;
+}
+
+.content-section h2 + p::first-line {
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   ABOUT AND INSPIRATION
+   ========================================================= */
+
+#about,
+#inspiration {
+    background-color: var(--surface-color);
+}
+
+#inspiration {
+    border-left: 5px solid var(--accent-color);
+}
+
+#about p,
+#inspiration p {
+    text-align: justify;
+}
+
+blockquote {
+    margin: 1.5rem 0;
+    padding: 1rem 1.5rem;
+    border-left: 4px solid var(--secondary-color);
+    background-color: #edf3f9;
+    border-radius: var(--small-radius);
+    font-style: italic;
+}
+
+
+/* =========================================================
+   FEATURED VIDEO AND MEDIA
+   ========================================================= */
+
+.video-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 1.5rem auto;
+    text-align: center;
+}
+
+.video-container iframe,
+.video-container video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: none;
+    border-radius: var(--medium-radius);
+    box-shadow: var(--large-shadow);
+}
+
+video {
+    background-color: #000000;
+}
+
+audio {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin: 1rem auto;
+}
+
+
+/* =========================================================
+   SKILLS SECTION
+   ========================================================= */
+
+.skills-list {
+    padding-left: 1.5rem;
+}
+
+.skills-list li {
+    margin-bottom: 0.5rem;
+}
+
+.skill-item {
+    margin: 1.2rem 0;
+}
+
+.skill-item label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+
+meter,
+progress {
+    width: 100%;
+    height: 1.2rem;
+    accent-color: var(--secondary-color);
+}
+
+.chart-container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+}
+
+#skillsChart {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* =========================================================
+   PROJECT CARDS
+   ========================================================= */
+
+.card {
+    background-color: var(--surface-color);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    border: 1px solid var(--border-color);
+    border-radius: var(--medium-radius);
+    box-shadow: var(--small-shadow);
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--large-shadow);
+}
+
+.project-figure {
+    margin: 1rem 0;
+    text-align: center;
+}
+
+.project-image {
+    display: block;
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: var(--medium-radius);
+    box-shadow: var(--small-shadow);
+}
+
+.project-list {
+    padding-left: 1.5rem;
+}
+
+.project-details {
+    margin: 1rem 0;
+    padding: 1rem;
+    background-color: #f1f5f9;
+    border-radius: var(--small-radius);
+}
+
+.project-details summary {
+    color: var(--primary-color);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.project-details summary:hover {
+    color: var(--secondary-color);
+}
+
+.project-details[open] {
+    border-left: 4px solid var(--accent-color);
+}
+
+
+/* =========================================================
+   EDUCATION AND TABLES
+   ========================================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+}
+
+.academic-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+.academic-table th,
+.academic-table td {
+    border: 1px solid var(--border-color);
+    padding: 0.85rem;
+    text-align: left;
+}
+
+.academic-table th {
+    color: white;
+    background-color: var(--primary-color);
+}
+
+.academic-table tbody tr:nth-child(even) {
+    background-color: #edf3f9;
+}
+
+.academic-table tbody tr:nth-child(odd) {
+    background-color: white;
+}
+
+.academic-table tbody tr:hover {
+    background-color: #dceaf7;
+}
+
+
+/* =========================================================
+   CONTACT SECTION
+   ========================================================= */
+
+.contact-section {
+    background-color: #eaf2fa;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.91),
+            rgba(255, 255, 255, 0.94)
+        ),
+        url("../images/contact-bg.jpg");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.contact-information {
+    margin: 1rem 0;
+    padding: 1rem;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: var(--small-radius);
+    font-style: normal;
+}
+
+.contact-information a {
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   CONTACT FORM
+   ========================================================= */
+
+.contact-form {
+    max-width: 750px;
+    margin: 1.5rem auto;
+    padding: 1.5rem;
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--medium-radius);
+    box-shadow: var(--small-shadow);
+}
+
+.contact-form fieldset {
+    border: 1px solid var(--border-color);
+    border-radius: var(--small-radius);
+    padding: 1.2rem;
+    margin-bottom: 1.2rem;
+}
+
+.contact-form legend {
+    color: var(--primary-color);
+    font-weight: 700;
+    padding: 0 0.5rem;
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 600;
+    margin: 0.8rem 0 0.3rem;
+}
+
+/* Attribute selectors */
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form input[type="tel"],
+.contact-form input[type="date"],
+.contact-form input[type="number"],
+.contact-form select,
+.contact-form textarea {
+    display: block;
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--small-radius);
+    background-color: white;
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+/* Focus pseudo-class */
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(40, 120, 181, 0.15);
+}
+
+/* Required input selector */
+.contact-form input[required],
+.contact-form textarea[required] {
+    border-left: 3px solid var(--secondary-color);
+}
+
+/* Radio buttons and checkboxes */
+.contact-form input[type="radio"],
+.contact-form input[type="checkbox"] {
+    width: auto;
+    margin-right: 0.5rem;
+    accent-color: var(--secondary-color);
+}
+
+.consent-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.consent-option label {
+    display: inline;
+    margin: 0;
+}
+
+.form-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.contact-form input[type="file"] {
+    display: block;
+    max-width: 100%;
+    margin: 0.7rem 0;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+}
+
+
+/* =========================================================
+   DIALOG BOX
+   ========================================================= */
+
+.dialog-box {
+    width: min(450px, 90%);
+    margin: auto;
+    padding: 2rem;
+    border: none;
+    border-radius: var(--medium-radius);
+    box-shadow: var(--large-shadow);
+    text-align: center;
+}
+
+.dialog-box::backdrop {
+    background-color: rgba(0, 0, 0, 0.65);
+}
+
+
+/* =========================================================
+   PORTFOLIO BANNER AND IMAGE MAP
+   ========================================================= */
+
+.portfolio-banner {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    margin: 1.5rem auto;
+    border-radius: var(--medium-radius);
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.site-footer {
+    background-color: var(--dark-color);
+
+    background-image: linear-gradient(
+        135deg,
+        #10243a,
+        #173b67
+    );
+
+    color: white;
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 2rem;
+}
+
+.site-footer p {
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 0.5rem;
+}
+
+.site-footer a {
+    color: #ffbf3f;
+    font-weight: 600;
+}
+
+.site-footer a:hover {
+    color: white;
+}
+
+
+/* =========================================================
+   LAB 18 — ATTRIBUTE SELECTORS AND PSEUDO-ELEMENTS
+   ========================================================= */
+
+a[target="_blank"]::after {
+    content: " ↗";
+    font-size: 0.8em;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.content-section > p:first-of-type {
+    margin-top: 0.5rem;
+}
+
+.content-section > p:last-child {
+    margin-bottom: 0;
+}
+
+::selection {
+    background-color: var(--accent-color);
+    color: var(--dark-color);
+}
+
+
+/* =========================================================
+   LAB 20 — BACKGROUNDS, GRADIENTS AND OPACITY
+   ========================================================= */
+
+.gradient-example {
+    background-image: linear-gradient(
+        to right,
+        #173b67,
+        #2878b5
+    );
+    color: white;
+}
+
+.opacity-example {
+    background-color: rgba(23, 59, 103, 0.8);
+}
+
+.pattern-background {
+    background-color: var(--background-color);
+    background-image: url("../images/pattern.png");
+    background-repeat: repeat;
+    background-size: 180px;
+}
+
+
+/* =========================================================
+   THANK-YOU PAGE
+   ========================================================= */
+
+.thank-you-section {
+    max-width: 800px;
+    margin: 3rem auto;
+    text-align: center;
+    padding: 3rem 2rem;
+    background-color: white;
+    border-radius: var(--large-radius);
+    box-shadow: var(--large-shadow);
+}
+
+.thank-you-section h2 {
+    color: var(--secondary-color);
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media screen and (max-width: 1000px) {
+
+    .top-navigation {
+        align-items: flex-start;
+    }
+
+    .top-navigation .main-navigation {
+        gap: 0.35rem;
+    }
+
+    .top-navigation .main-navigation a {
+        font-size: 0.76rem;
+        padding: 0.45rem 0.6rem;
+    }
+
+}
+
+
+@media screen and (max-width: 768px) {
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .hero {
+        padding: 1.5rem 1rem 2.5rem;
+    }
+
+    /* Stack the top navigation on small screens */
+    .top-navigation {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .top-navigation .main-navigation {
+        justify-content: center;
+    }
+
+    .main-navigation a {
+        padding: 0.55rem 0.75rem;
+    }
+
+    .content-section {
+        padding: 1.3rem;
+        margin: 1rem auto;
+    }
+
+    .profile-image {
+        width: 155px;
+        height: 155px;
+    }
+
+    .contact-form {
+        padding: 1rem;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .form-buttons .btn {
+        width: 100%;
+    }
+
+}
+
+
+@media screen and (max-width: 480px) {
+
+    body {
+        font-size: 0.93rem;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .content-section {
+        padding: 1rem;
+    }
+
+    .academic-table th,
+    .academic-table td {
+        padding: 0.55rem;
+        font-size: 0.85rem;
+    }
+
+    .btn {
+        padding: 0.65rem 1rem;
+    }
+
+}
+
+
+/* =========================================================
+   END OF STYLESHEET
+   ========================================================= */

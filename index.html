@@ -12,6 +12,12 @@
     <title>Hundaol Begna Telbaso | Personal Portfolio</title>
 
     <link rel="icon" href="images/ICON.jpeg" type="image/jpeg">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
@@ -19,39 +25,62 @@
     <!-- =========================================
          HEADER
     ========================================== -->
-    <header id="top">
+    <header id="top" class="hero">
 
-        <!-- LAB 14: CANVAS PERSONAL LOGO -->
+        <!-- TOP NAVIGATION: HIRE ME LEFT, MENU RIGHT -->
+        <div class="top-navigation">
+
+            <div class="top-left">
+                <button type="button" id="hireButton" class="btn">
+                    Hire Me
+                </button>
+            </div>
+
+            <nav class="main-navigation" aria-label="Main navigation">
+                <a href="#about">About Me</a>
+                <a href="#inspiration">Inspiration</a>
+                <a href="#featured-video">Video</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+                <a href="projects.html">More Projects</a>
+            </nav>
+
+        </div>
+
+        <!-- PERSONAL CANVAS LOGO -->
         <canvas id="logo" width="120" height="120">
             Your browser does not support HTML5 Canvas.
             HBT - Hundaol Begna Telbaso
         </canvas>
 
+        <!-- PROFILE INTRODUCTION -->
         <h1>Hundaol Begna Telbaso</h1>
 
-        <figure>
+        <figure class="profile-figure">
             <img
                 src="images/profile.JPG"
                 alt="Profile photograph of Hundaol Begna Telbaso"
                 width="200"
+                class="profile-image"
             >
             <figcaption>Welcome to my personal portfolio.</figcaption>
         </figure>
 
-        <p>
+        <p class="tagline">
             <strong>Software Engineering Enthusiast | Programmer | Technology Explorer</strong>
         </p>
 
-        <p>
+        <p class="hero-description">
             I am passionate about programming, problem-solving, technology,
             and continuous learning. I enjoy exploring how technology can
             solve real-world problems and create meaningful opportunities.
         </p>
 
-        <!-- LAB 12: HIRE ME DIALOG BUTTON -->
-        <button type="button" id="hireButton">Hire Me</button>
+        <!-- HIRE ME DIALOG -->
+        <dialog id="hireDialog" class="dialog-box">
 
-        <dialog id="hireDialog">
             <h2>Let's Work Together!</h2>
 
             <p>
@@ -60,47 +89,33 @@
             </p>
 
             <p>
-                <a href="mailto:hundebegna@gmail.com">Contact Me by Email</a>
+                <a href="mailto:hundebegna@gmail.com">
+                    Contact Me by Email
+                </a>
             </p>
 
             <p>
-                <a href="files/cv.pdf" download>Download My <abbr title="Curriculum Vitae">CV</abbr></a>
+                <a href="files/cv.pdf" download>
+                    Download My <abbr title="Curriculum Vitae">CV</abbr>
+                </a>
             </p>
 
-            <button type="button" id="closeDialog">Close</button>
+            <button type="button" id="closeDialog" class="btn">
+                Close
+            </button>
+
         </dialog>
 
-        <!-- NAVIGATION -->
-        <nav aria-label="Main navigation">
-            <h2>Navigation</h2>
-
-            <ul>
-                <li><a href="#about">About Me</a></li>
-                <li><a href="#inspiration">Inspiration</a></li>
-                <li><a href="#featured-video">Featured Video</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="projects.html">Detailed Projects Page</a></li>
-            </ul>
-        </nav>
-
     </header>
-
-
-    <hr>
 
 
     <!-- =========================================
          MAIN CONTENT
     ========================================== -->
-    <main>
+    <main class="container">
 
-        <!-- =====================================
-             ABOUT ME
-        ====================================== -->
-        <section id="about">
+        <!-- ABOUT ME -->
+        <section id="about" class="content-section">
 
             <h2>About Me</h2>
 
@@ -133,13 +148,8 @@
         </section>
 
 
-        <hr>
-
-
-        <!-- =====================================
-             INSPIRATION
-        ====================================== -->
-        <section id="inspiration">
+        <!-- INSPIRATION -->
+        <section id="inspiration" class="content-section">
 
             <h2>My Inspiration</h2>
 
@@ -172,13 +182,8 @@
         </section>
 
 
-        <hr>
-
-
-        <!-- =====================================
-             FEATURED YOUTUBE VIDEO
-        ====================================== -->
-        <section id="featured-video">
+        <!-- FEATURED VIDEO -->
+        <section id="featured-video" class="content-section">
 
             <h2>Featured Video: Building a Personal Portfolio</h2>
 
@@ -193,7 +198,7 @@
                 a responsive personal portfolio website.
             </p>
 
-            <figure>
+            <figure class="video-container">
 
                 <iframe
                     width="560"
@@ -202,8 +207,7 @@
                     title="Responsive Personal Portfolio Website Tutorial"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen
-                >
+                    allowfullscreen>
                 </iframe>
 
                 <figcaption>
@@ -216,8 +220,7 @@
                 <a
                     href="https://www.youtube.com/watch?v=AKNvTxWOdKw"
                     target="_blank"
-                    rel="noopener noreferrer"
-                >
+                    rel="noopener noreferrer">
                     Watch this video directly on YouTube
                 </a>
             </p>
@@ -225,19 +228,14 @@
         </section>
 
 
-        <hr>
-
-
-        <!-- =====================================
-             SKILLS
-        ====================================== -->
-        <section id="skills">
+        <!-- SKILLS -->
+        <section id="skills" class="content-section">
 
             <h2>My Skills</h2>
 
             <h3>Programming Languages</h3>
 
-            <ul>
+            <ul class="skills-list">
                 <li>C++</li>
                 <li>Python</li>
                 <li>SQL</li>
@@ -246,7 +244,7 @@
 
             <h3>Technical Areas</h3>
 
-            <ul>
+            <ul class="skills-list">
                 <li>Software Development</li>
                 <li>Data Structures and Algorithms</li>
                 <li>Web Development</li>
@@ -256,44 +254,43 @@
 
             <h3>Tools and Technologies</h3>
 
-            <ul>
+            <ul class="skills-list">
                 <li>Visual Studio Code</li>
                 <li>Git and GitHub</li>
                 <li>MySQL</li>
                 <li>Windows Development Environment</li>
             </ul>
 
-
-            <!-- LAB 12: METER ELEMENTS -->
             <h3>Skill Levels</h3>
 
-            <p>HTML</p>
-            <meter value="0.6" min="0" max="1">60%</meter>
-            <span>60%</span>
+            <div class="skill-item">
+                <label>HTML — 60%</label>
+                <meter value="0.6" min="0" max="1">60%</meter>
+            </div>
 
-            <p>C++</p>
-            <meter value="0.6" min="0" max="1">60%</meter>
-            <span>60%</span>
+            <div class="skill-item">
+                <label>C++ — 60%</label>
+                <meter value="0.6" min="0" max="1">60%</meter>
+            </div>
 
-            <p>Python</p>
-            <meter value="0.5" min="0" max="1">50%</meter>
-            <span>50%</span>
+            <div class="skill-item">
+                <label>Python — 50%</label>
+                <meter value="0.5" min="0" max="1">50%</meter>
+            </div>
 
-            <p>JavaScript</p>
-            <meter
-                value="0.2"
-                min="0"
-                max="1"
-                low="0.3"
-                high="0.7"
-                optimum="1"
-            >
-                20%
-            </meter>
-            <span>20%</span>
+            <div class="skill-item">
+                <label>JavaScript — 20%</label>
+                <meter
+                    value="0.2"
+                    min="0"
+                    max="1"
+                    low="0.3"
+                    high="0.7"
+                    optimum="1">
+                    20%
+                </meter>
+            </div>
 
-
-            <!-- LAB 14: SKILLS BAR CHART -->
             <h3>Visual Representation of My Skills</h3>
 
             <p>
@@ -301,13 +298,13 @@
                 progress across four programming technologies.
             </p>
 
-            <canvas id="skillsChart" width="300" height="150">
-                Your browser does not support HTML5 Canvas.
-                Skills: HTML 60%, C++ 60%, Python 50%, JavaScript 20%.
-            </canvas>
+            <div class="chart-container">
+                <canvas id="skillsChart" width="300" height="150">
+                    Your browser does not support HTML5 Canvas.
+                    Skills: HTML 60%, C++ 60%, Python 50%, JavaScript 20%.
+                </canvas>
+            </div>
 
-
-            <!-- LAB 12: PROGRESS ELEMENT -->
             <h3>Learning Progress</h3>
 
             <p>Previous Software Engineering studies:</p>
@@ -323,7 +320,6 @@
                 </small>
             </p>
 
-
             <h3>My Learning Roadmap</h3>
 
             <ol>
@@ -337,13 +333,8 @@
         </section>
 
 
-        <hr>
-
-
-        <!-- =====================================
-             PROJECTS
-        ====================================== -->
-        <section id="projects">
+        <!-- PROJECTS -->
+        <section id="projects" class="content-section">
 
             <h2>My Projects</h2>
 
@@ -352,17 +343,16 @@
                 of my programming and software development learning.
             </p>
 
-
-            <!-- PROJECT 1 -->
-            <article>
+            <article class="card">
 
                 <h3>Calculator Application</h3>
 
-                <figure>
+                <figure class="project-figure">
                     <img
                         src="images/calculator.png"
                         alt="Screenshot of my calculator application"
                         width="350"
+                        class="project-image"
                     >
                     <figcaption>Calculator application project.</figcaption>
                 </figure>
@@ -375,17 +365,16 @@
 
             </article>
 
-
-            <!-- PROJECT 2 -->
-            <article>
+            <article class="card">
 
                 <h3>Library Management System</h3>
 
-                <figure>
+                <figure class="project-figure">
                     <img
                         src="images/library.png"
                         alt="Screenshot of my library management system"
                         width="350"
+                        class="project-image"
                     >
                     <figcaption>Library management system project.</figcaption>
                 </figure>
@@ -398,48 +387,37 @@
 
             </article>
 
-
             <p>
-                <a href="projects.html">Explore My Projects in Detail</a>
+                <a href="projects.html" class="btn">
+                    Explore My Projects in Detail
+                </a>
             </p>
 
         </section>
 
 
-        <hr>
-
-
-        <!-- =====================================
-             EDUCATION
-        ====================================== -->
-        <section id="education">
+        <!-- EDUCATION -->
+        <section id="education" class="content-section">
 
             <h2>Education</h2>
 
-
             <article>
-
                 <h3>Secondary Education</h3>
 
                 <p>
                     <strong>Ambo University Special Secondary School</strong>
                 </p>
 
-                <p>
-                    Natural Science Stream
-                </p>
+                <p>Natural Science Stream</p>
 
                 <p>
                     I developed a strong interest in mathematics,
                     physics, science, and technology during my
                     secondary school education.
                 </p>
-
             </article>
 
-
             <article>
-
                 <h3>Previous University Studies</h3>
 
                 <p>
@@ -448,9 +426,7 @@
                     </strong>
                 </p>
 
-                <p>
-                    Software Engineering
-                </p>
+                <p>Software Engineering</p>
 
                 <p>
                     My previous university studies introduced me to
@@ -462,57 +438,54 @@
                     My recorded cumulative grade point average was
                     <strong>3.85</strong>.
                 </p>
-
             </article>
-
 
             <h3>Academic Summary</h3>
 
-            <table border="1">
+            <div class="table-container">
 
-                <caption>Academic Performance Summary</caption>
+                <table class="academic-table">
 
-                <thead>
-                    <tr>
-                        <th scope="col">Academic Information</th>
-                        <th scope="col">Recorded Result</th>
-                    </tr>
-                </thead>
+                    <caption>Academic Performance Summary</caption>
 
-                <tbody>
-                    <tr>
-                        <th scope="row">Field of Study</th>
-                        <td>Software Engineering</td>
-                    </tr>
+                    <thead>
+                        <tr>
+                            <th scope="col">Academic Information</th>
+                            <th scope="col">Recorded Result</th>
+                        </tr>
+                    </thead>
 
-                    <tr>
-                        <th scope="row">University</th>
-                        <td>AASTU</td>
-                    </tr>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Field of Study</th>
+                            <td>Software Engineering</td>
+                        </tr>
 
-                    <tr>
-                        <th scope="row">Confirmed Credit Hours</th>
-                        <td>56</td>
-                    </tr>
+                        <tr>
+                            <th scope="row">University</th>
+                            <td>AASTU</td>
+                        </tr>
 
-                    <tr>
-                        <th scope="row">Cumulative GPA</th>
-                        <td>3.85</td>
-                    </tr>
-                </tbody>
+                        <tr>
+                            <th scope="row">Confirmed Credit Hours</th>
+                            <td>56</td>
+                        </tr>
 
-            </table>
+                        <tr>
+                            <th scope="row">Cumulative GPA</th>
+                            <td>3.85</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </section>
 
 
-        <hr>
-
-
-        <!-- =====================================
-             CONTACT
-        ====================================== -->
-        <section id="contact">
+        <!-- CONTACT -->
+        <section id="contact" class="content-section contact-section">
 
             <h2>Contact Me</h2>
 
@@ -521,10 +494,9 @@
                 and discuss technology and software development.
             </p>
 
-
             <h3>Contact Information</h3>
 
-            <address>
+            <address class="contact-information">
 
                 <p>
                     Email:
@@ -536,13 +508,16 @@
                 <p>
                     Phone:
                     <a href="tel:+251960133427">
-                        +251&nbsp;960&nbsp;133&nbsp;427
+                        +251 960 133 427
                     </a>
                 </p>
 
                 <p>
                     GitHub:
-                    <a href="https://github.com/HUNDEX-create" target="_blank" rel="noopener noreferrer">
+                    <a
+                        href="https://github.com/HUNDEX-create"
+                        target="_blank"
+                        rel="noopener noreferrer">
                         HUNDEX-create
                     </a>
                 </p>
@@ -552,14 +527,12 @@
                     <a
                         href="https://www.linkedin.com/in/hundaol-begna-telbaso-0453063a9/"
                         target="_blank"
-                        rel="noopener noreferrer"
-                    >
+                        rel="noopener noreferrer">
                         My LinkedIn Profile
                     </a>
                 </p>
 
             </address>
-
 
             <h3>My <abbr title="Curriculum Vitae">CV</abbr></h3>
 
@@ -570,16 +543,14 @@
             </p>
 
 
-            <!-- =================================
-                 CONTACT FORM
-            ================================== -->
+            <!-- CONTACT FORM -->
             <h3>Send Me a Message</h3>
 
             <form
+                class="contact-form"
                 action="thank-you.html"
                 method="post"
-                enctype="multipart/form-data"
-            >
+                enctype="multipart/form-data">
 
                 <fieldset>
 
@@ -646,7 +617,6 @@
                         </select>
                     </p>
 
-
                     <p>
                         <label for="message">Your Message:</label>
                         <textarea
@@ -660,7 +630,6 @@
                         ></textarea>
                     </p>
 
-
                     <p>
                         <label for="preferredDate">Preferred Contact Date:</label>
                         <input
@@ -669,7 +638,6 @@
                             name="preferredDate"
                         >
                     </p>
-
 
                     <p>
                         <label for="duration">Preferred Meeting Duration:</label>
@@ -684,21 +652,17 @@
                         >
                     </p>
 
-
                     <p>
                         <label for="budget">Project Budget (if applicable):</label>
 
                         <select id="budget" name="budget">
-
                             <option value="">Select a range</option>
                             <option value="under-100">Below $100</option>
                             <option value="100-500">$100–$500</option>
                             <option value="500-1000">$500–$1,000</option>
                             <option value="above-1000">Above $1,000</option>
-
                         </select>
                     </p>
-
 
                     <p>
                         <label for="color">Choose a Preferred Theme Color:</label>
@@ -710,7 +674,6 @@
                         >
                     </p>
 
-
                     <p>
                         <label for="attachment">Attach a File (optional):</label>
                         <input
@@ -721,8 +684,7 @@
                         >
                     </p>
 
-
-                    <p>
+                    <div class="consent-option">
                         <input
                             type="checkbox"
                             id="consent"
@@ -734,15 +696,14 @@
                         <label for="consent">
                             I agree to be contacted regarding this message.
                         </label>
-                    </p>
+                    </div>
 
                 </fieldset>
 
-
-                <p>
-                    <button type="submit">Send Message</button>
-                    <button type="reset">Clear Form</button>
-                </p>
+                <div class="form-buttons">
+                    <button type="submit" class="btn">Send Message</button>
+                    <button type="reset" class="btn secondary-btn">Clear Form</button>
+                </div>
 
             </form>
 
@@ -756,19 +717,16 @@
             </p>
 
 
-            <!-- =================================
-                 IMAGE MAP
-            ================================== -->
+            <!-- IMAGE MAP -->
             <h3>Explore My Portfolio Image</h3>
 
-            <p>
-                Click the image to visit my GitHub profile.
-            </p>
+            <p>Click the image to visit my GitHub profile.</p>
 
             <img
                 src="images/banner.png"
                 alt="Portfolio banner"
                 width="500"
+                class="portfolio-banner"
                 usemap="#portfolioMap"
             >
 
@@ -784,14 +742,10 @@
             </map>
 
 
-            <!-- =================================
-                 AUDIO PLACEHOLDER - LAB 11
-            ================================== -->
+            <!-- AUDIO -->
             <h3>Audio Introduction</h3>
 
-            <p>
-                My audio introduction will be available here.
-            </p>
+            <p>My audio introduction will be available here.</p>
 
             <audio controls>
                 <source src="media/intro.mp3" type="audio/mpeg">
@@ -804,13 +758,8 @@
     </main>
 
 
-    <hr>
-
-
-    <!-- =========================================
-         FOOTER
-    ========================================== -->
-    <footer>
+    <!-- FOOTER -->
+    <footer class="site-footer">
 
         <p>
             &copy; 2026 Hundaol Begna Telbaso.
@@ -829,15 +778,10 @@
     </footer>
 
 
-    <!-- =========================================
-         LAB 12 AND LAB 14 JAVASCRIPT
-    ========================================== -->
+    <!-- JAVASCRIPT -->
     <script>
 
-        // =====================================
-        // LAB 12: HIRE ME DIALOG
-        // =====================================
-
+        // HIRE ME DIALOG
         const hireButton = document.getElementById("hireButton");
         const hireDialog = document.getElementById("hireDialog");
         const closeDialog = document.getElementById("closeDialog");
@@ -851,27 +795,21 @@
         });
 
 
-        // =====================================
-        // LAB 14: PERSONAL CANVAS LOGO
-        // =====================================
-
+        // PERSONAL CANVAS LOGO
         const logoCanvas = document.getElementById("logo");
 
         if (logoCanvas && logoCanvas.getContext) {
 
             const logoContext = logoCanvas.getContext("2d");
 
-            // Draw the blue square background
             logoContext.fillStyle = "blue";
             logoContext.fillRect(10, 10, 100, 100);
 
-            // Draw the white circle
             logoContext.beginPath();
             logoContext.arc(60, 60, 40, 0, Math.PI * 2);
             logoContext.fillStyle = "white";
             logoContext.fill();
 
-            // Draw initials
             logoContext.fillStyle = "blue";
             logoContext.font = "bold 20px Arial";
             logoContext.textAlign = "center";
@@ -881,10 +819,7 @@
         }
 
 
-        // =====================================
-        // LAB 14: SKILLS BAR CHART
-        // =====================================
-
+        // SKILLS BAR CHART
         const chartCanvas = document.getElementById("skillsChart");
 
         if (chartCanvas && chartCanvas.getContext) {
@@ -904,33 +839,26 @@
             const startX = 20;
             const baseY = 110;
 
-            // Chart title
             chartContext.font = "bold 12px Arial";
             chartContext.textAlign = "center";
             chartContext.fillStyle = "black";
             chartContext.fillText("Programming Skills", 150, 15);
 
-            // Draw horizontal baseline
             chartContext.beginPath();
             chartContext.moveTo(10, baseY);
             chartContext.lineTo(290, baseY);
             chartContext.strokeStyle = "black";
             chartContext.stroke();
 
-            // Draw each skill bar
             skills.forEach(function (skill, index) {
 
                 const x = startX + index * (barWidth + gap);
-
                 const height = (skill.value / 100) * chartHeight;
-
                 const y = baseY - height;
 
-                // Draw bar
                 chartContext.fillStyle = "blue";
                 chartContext.fillRect(x, y, barWidth, height);
 
-                // Draw percentage label
                 chartContext.fillStyle = "black";
                 chartContext.font = "10px Arial";
                 chartContext.textAlign = "center";
@@ -941,7 +869,6 @@
                     y - 5
                 );
 
-                // Draw skill name
                 chartContext.fillText(
                     skill.name,
                     x + barWidth / 2,
